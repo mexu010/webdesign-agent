@@ -41,8 +41,8 @@ Zeichnen:
 
 - Von Hand als SVG mit `viewBox`, auf einem Raster, aus einfachen Formen. Keine Bild-Generatoren für das fertige Logo
   (unscharf, nicht einzigartig, falsche Buchstaben). Sie taugen höchstens für Stimmungsbilder.
-- Zuerst einfarbig in Anthrazit. Funktioniert es ohne Farbe nicht, rettet Farbe es auch nicht.
-- Höchstens zwei Farben. Keine Verläufe, Schatten oder Effekte in der Grundversion.
+- Zuerst einfarbig in einem dunklen Ton. Funktioniert es ohne Farbe nicht, rettet Farbe es auch nicht.
+- Höchstens zwei Farben, aus der Palette der Seite (`docs/website-regeln.md`, Abschnitt «Farben»). Gibt es noch keine, zuerst die Palette klären. Keine Verläufe, Schatten oder Effekte in der Grundversion.
 - Striche so kräftig, dass sie bei 16 Pixeln nicht verschwinden.
 - Wortmarke: eine Schrift mit freier Lizenz (z. B. OFL) wählen, Abstände von Hand ausgleichen, einen Buchstaben eigenständig machen.
   Für die Abgabe die Schrift in Pfade umwandeln, damit das Logo ohne Schriftdatei überall gleich aussieht.

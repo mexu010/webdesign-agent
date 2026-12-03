@@ -18,10 +18,12 @@ In diesem Repo steht nichts über einzelne Kunden: Stand und Eigenheiten einer S
 - Sections nicht selbst neu erfinden (wirkt KI-haft). Nur nach konkreten Vorlagen bauen, die der Inhaber gibt
   oder aus gezeigten Vorbildern auswählt (Screenshots, MotionSites-Vorlagen). Keine eigenen «Plakat»-Experimente
   wie riesige Typo-Listen, Laufbänder oder Farbtafeln ohne Vorlage.
-- Farben: nie reines Schwarz (#000, #111) und nie reines Weiss, sondern ein helleres Anthrazit (z. B. #2a2b30) bzw. ein gebrochenes Weiss (z. B. #f7f6f2).
+- Farben: Jede Seite bekommt eine eigene Palette, die zum Kunden passt (Logo, Material, Fotos, Wirkung). Nicht aus Gewohnheit immer Rot, Anthrazit und Weiss.
+  Gibt es keinen Sinn, von guten Paletten ausgehen. Drei Paletten zeigen, der Inhaber wählt. Ablauf in `docs/website-regeln.md`, Abschnitt «Farben».
+- Nie reines Schwarz (#000, #111) und nie reines Weiss: ein dunkler bzw. heller Ton, leicht in Richtung der Palette getönt.
 - «Sei kreativer» heisst nicht nur Design: auch an Verhalten und Funktionen denken (z. B. Leuchten, Reaktion auf die Maus), nicht bloss an andere Formen und Farben.
 - Keine harten Kanten. In Sections realistische Fotos statt Platzhalter.
-- Jede Kundenseite bekommt eigene Schrift und eigene Buttons. Nichts von einer anderen Kundenseite übernehmen.
+- Jede Kundenseite bekommt eigene Schrift, eigene Farben und eigene Buttons. Nichts von einer anderen Kundenseite übernehmen.
 - Zielgruppe beachten: ältere Besucher = ruhig und einfach, jüngere = mehr Bewegung.
 
 ## Website-Bau: gilt automatisch

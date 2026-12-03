@@ -5,6 +5,15 @@ import { spawnSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+// Hinter einem Proxy liest Nodes fetch die Proxy-Einstellung nur mit dieser Variable: einmal neu starten.
+if ((process.env.HTTPS_PROXY || process.env.https_proxy) && !process.env.NODE_USE_ENV_PROXY) {
+  const r = spawnSync(process.execPath, process.argv.slice(1), {
+    stdio: 'inherit',
+    env: { ...process.env, NODE_USE_ENV_PROXY: '1', NODE_NO_WARNINGS: '1' },
+  });
+  process.exit(r.status ?? 1);
+}
+
 const url = process.argv[2];
 if (!url) {
   console.error('Aufruf: node scripts/pruefen.mjs <url> [--ohne-ladezeit]');
@@ -125,7 +134,20 @@ if (tags('form').length) hinweis('Seite hat ein Formular: Skill security-audit a
 let note = ['F', 'F', 'E', 'D', 'C', 'B', 'A'][vorhanden];
 if (vorhanden === 6 && !schwach.length && !offen.length && !funde.length && !ohneSri.length) note = 'A+';
 console.log(`  Note: ${note}   (Ziel A+; gleiche sechs Header wie securityheaders.com, CSP strenger bewertet)`);
-if (lokal) hinweis('Lokale Prüfung. Nach dem Deploy auf securityheaders.com und Mozilla Observatory bestätigen.');
+if (lokal) hinweis('Lokale Prüfung. Nach dem Deploy mit der echten Adresse wiederholen: dann fragt das Skript auch Mozilla Observatory ab.');
+else {
+  // Offizielle Note von Mozilla Observatory für die echte Adresse.
+  try {
+    const r = await fetch(`https://observatory-api.mdn.mozilla.net/api/v2/scan?host=${basis.hostname}`, { method: 'POST' });
+    const d = await r.json();
+    if (!d.grade) hinweis(`Mozilla Observatory gab keine Note: ${d.error ?? r.status}`);
+    else if (d.grade === 'A+') ok(`Mozilla Observatory: A+ (${d.score} Punkte)`);
+    else fehlt(`Mozilla Observatory: Note ${d.grade} (${d.score} Punkte, ${d.tests_failed} Tests nicht bestanden). Details: ${d.details_url}`);
+  } catch {
+    hinweis('Mozilla Observatory nicht erreichbar: Note im Browser nachprüfen (developer.mozilla.org/observatory)');
+  }
+  hinweis('securityheaders.com und ssllabs.com/ssltest zusätzlich im Browser nachprüfen.');
+}
 
 // -------------------------------------------------------------- Vollprogramm
 console.log('\nVollprogramm');

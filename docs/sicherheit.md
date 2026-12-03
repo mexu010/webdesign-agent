@@ -7,7 +7,7 @@ Lesen, bevor Header gesetzt oder eine Seite veröffentlicht wird.
 
 | Prüfung | Ziel | Was sie misst |
 |---|---|---|
-| `node scripts/pruefen.mjs <url>` | A+, 0 offen | Header, offene Dateien, Schlüssel im Code, fremde Skripte. Läuft lokal und auf der echten Adresse. |
+| `node scripts/pruefen.mjs <url>` | A+, 0 offen | Header, offene Dateien, Schlüssel im Code, fremde Skripte. Läuft lokal und auf der echten Adresse; dort holt es auch die Note von Mozilla Observatory. |
 | securityheaders.com | A+ | die sechs Sicherheits-Header |
 | Mozilla Observatory (developer.mozilla.org/observatory) | A+ | Header, CSP-Qualität, Cookies, Weiterleitung auf https |
 | SSL Labs (ssllabs.com/ssltest) | A oder A+ | Verschlüsselung der Verbindung |

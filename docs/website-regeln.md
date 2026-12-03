@@ -14,7 +14,7 @@ SEO und GEO sind bewusst weggelassen.
    ohne konkrete Vorlage zuerst Vorbilder sammeln und zeigen (Abschnitt 2), nicht raten.
 3. Section für Section bauen, nie alles in einem Wurf. Je Section 3 Varianten mit Screenshots, der Inhaber wählt.
 4. Jede Kundenseite bekommt eigene Schrift und eigene Buttons. Nichts von einer anderen Kundenseite übernehmen.
-5. Vor dem Zeigen prüfen (Abschnitt 8), vor dem Deploy Sicherheit prüfen (Abschnitt 9).
+5. Vor dem Zeigen prüfen (Abschnitt 9), vor dem Deploy Sicherheit und volles Programm prüfen (Abschnitt 10).
 
 ## 2. Inspiration holen (vor jeder Section, vor jedem Element)
 
@@ -55,7 +55,31 @@ Reihenfolge, die in den ersten Sekunden Vertrauen aufbaut:
 - Innenabstand richtet sich nach der Schriftgrösse (em statt fixe Pixel bei Buttons und Pills).
 - Eine echte Schriftskala und ein einziger Kartenstil pro Seite. Zeilen kürzer als 80 Zeichen.
 
-## 5. Was nach KI aussieht (vermeiden)
+## 5. Farben
+
+Jede Seite bekommt ihre eigene Palette. Nie aus Gewohnheit wieder Rot, Anthrazit und gebrochenes Weiss,
+und nie die Palette einer anderen Kundenseite.
+
+1. **Zuerst nach dem Sinn suchen.** Woher kann die Farbe kommen?
+   - bestehendes Logo oder Firmenfarben des Kunden
+   - das, womit der Kunde arbeitet: Material, Produkt, Werkzeug, Ort (Holz, Wasser, Rasen, Stahl, Teig)
+   - die Fotos des Kunden: die Farbe, die darin immer wieder vorkommt
+   - die Wirkung, die die Zielgruppe braucht (ruhig und vertrauenswürdig, frisch, edel, verspielt)
+   - die Konkurrenz: was dort alle benutzen, gerade nicht nehmen
+2. **Gibt es keinen Sinn: von guten Paletten ausgehen**, nicht raten. Aus den gesammelten Vorbildern ableiten oder aus Paletten-Sammlungen
+   (z. B. Happy Hues, Coolors, Adobe Color, Radix Colors) und an die Seite anpassen.
+3. **Aufbau einer Palette:** ein heller Grund, ein dunkler Ton für Text, ein bis zwei Flächentöne, eine Hauptfarbe, höchstens eine zweite Akzentfarbe.
+   Faustregel 60 / 30 / 10: viel Grund, etwas Fläche, wenig Akzent.
+4. **Hell und Dunkel gehören zur Palette.** Der dunkle Ton und der helle Grund sind leicht in Richtung der Hauptfarbe getönt
+   (ein dunkles Blaugrau, ein warmes Sandweiss), nicht immer dasselbe Anthrazit. Reines Schwarz und reines Weiss bleiben verboten.
+5. **Prüfen:** `node scripts/farben.mjs "#…" "#…" "#…"` zeigt den Kontrast jedes Paars. Fliesstext braucht 4.5:1.
+6. **Zeigen:** drei verschiedene Paletten, jede an derselben echten Section angewendet (nicht nur als Farbfelder), mit einem Satz, woher sie kommt.
+   Der Inhaber wählt.
+7. **Festhalten:** alle Farben als Variablen im CSS und mit Hex-Werten in `PROJEKT.md` der Seite.
+
+Nicht nehmen, weil es jeder Generator nimmt: violette Verläufe, Creme mit Terrakotta, fast Schwarz mit Neongrün.
+
+## 6. Was nach KI aussieht (vermeiden)
 
 - Dunkel-violette Verläufe, leuchtende Statistik-Karten, «Willkommen zurück»-Banner.
 - Lauter gleiche abgerundete Karten mit demselben grauen Schatten.
@@ -65,7 +89,7 @@ Reihenfolge, die in den ersten Sekunden Vertrauen aufbaut:
 
 Stattdessen: eine Sache pro Seite darf auffallen, der Rest bleibt ruhig.
 
-## 6. Verhalten und Bewegung
+## 7. Verhalten und Bewegung
 
 «Kreativ» heisst auch Verhalten, nicht nur Aussehen.
 
@@ -77,16 +101,16 @@ Stattdessen: eine Sache pro Seite darf auffallen, der Rest bleibt ruhig.
 - Nur `transform` und `opacity` animieren. Nie von `scale(0)` starten. `prefers-reduced-motion` beachten.
 - Auf Touch-Geräten gibt es kein Hover: Inhalte müssen auch per Tippen erreichbar sein.
 
-## 7. Dunkles Design
+## 8. Dunkles Design
 
-- Kein reines Schwarz: dunkles Grau als Grund (bei uns Anthrazit `#2a2b30`).
+- Kein reines Schwarz: ein dunkler, leicht getönter Ton aus der Palette der Seite als Grund.
 - Höhe durch hellere Flächen zeigen, nicht durch Schatten.
 - Text weicher: gebrochenes Weiss für Titel, Grau für den Rest.
 - Markenfarbe im Dunkeln weniger gesättigt.
 - Kontrast für Fliesstext mindestens 4.5:1.
 - Alles über Farb-Variablen, keine verstreuten Hex-Werte.
 
-## 8. Prüfen vor dem Zeigen
+## 9. Prüfen vor dem Zeigen
 
 - Screenshots der ganzen Seite in 1515×800, 1920×1080, 2560×1440, 1440×900, 1366×650, 1280×720 und iPhone 14.
 - Skill `web-design-guidelines` über die geänderten Dateien (Fokus, Formulare, Bilder, Barrierefreiheit).
@@ -97,7 +121,7 @@ Stattdessen: eine Sache pro Seite darf auffallen, der Rest bleibt ruhig.
   nach höchstens 2.5 s, kein Springen (CLS höchstens 0.1), erste Ansicht höchstens 1500 KB. Wird eine Grenze gerissen: beheben, dann zeigen.
   Übliche Ursachen: Hero-Bild zu gross oder nicht vorgeladen, Bilder unter dem ersten Bildschirm ohne `loading="lazy"`, zu viele Schriften.
 
-## 9. Sicherheit und volles Programm vor jedem Deploy
+## 10. Sicherheit und volles Programm vor jedem Deploy
 
 - `node scripts/pruefen.mjs <url>` muss «Alles erfüllt» melden. Das Skript prüft Sicherheit (Note), das volle Programm und die Ladezeit.
 - Sicherheit: Ziel ist Note A+. Wie man sie erreicht, steht in `docs/sicherheit.md`. Von Anfang an so bauen
@@ -106,7 +130,7 @@ Stattdessen: eine Sache pro Seite darf auffallen, der Rest bleibt ruhig.
 - Formular, Login, Datenbank, API oder Zahlung: zusätzlich Skill `security-audit` als gezielte Review. Funde beheben, dann erst deployen.
 - Was gemessen wurde und was offen bleibt, in `PROJEKT.md` der Seite festhalten.
 
-## 10. Domain
+## 11. Domain
 
 - Die App auf eine Subdomain (`app.domain`), die Website auf die Hauptdomain.
 - E-Mail getrennt: eine Subdomain für System-Mails, eine für Newsletter. So schadet ein Spam-Problem nicht der Hauptdomain.

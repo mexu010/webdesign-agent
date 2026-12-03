@@ -18,6 +18,7 @@ Die Websites selbst liegen in eigenen Repos. Hier steht nichts über einzelne Ku
 | `scripts/pruefen.mjs` | prüft eine Seite: Sicherheit mit Note, volles Programm, Ladezeit |
 | `scripts/vorschau.mjs` | lokale Vorschau mit Headern und 404-Seite wie beim Hosting |
 | `scripts/ladezeit.mjs` | misst die Ladezeit auf einem langsamen Handy |
+| `scripts/farben.mjs` | prüft den Kontrast einer Farbpalette |
 | `vorlagen/` | fertige Sicherheits-Header für Cloudflare und Vercel |
 
 ## Was Claude damit automatisch macht
@@ -94,7 +95,7 @@ Je früher du eine Vorlage schickst (Screenshot einer Seite, die dir gefällt), 
 
 ## An dich anpassen
 
-- **`CLAUDE.md`**: Sprache, Farben und Arbeitsweise sind die Hausregeln des ersten Benutzers (Deutsch Schweiz, kein reines Schwarz oder Weiss,
+- **`CLAUDE.md`**: Sprache, Farben und Arbeitsweise sind die Hausregeln des ersten Benutzers (Deutsch Schweiz, kein reines Schwarz oder Weiss, eigene Palette pro Seite,
   immer 3 Varianten). Ändere, was für dich nicht passt.
 - **`PROJEKT.md`**: Für jede Website legt Claude diese Datei im Repo der Website an. Dort stehen Zielgruppe, Schrift, Farben und der Stand.
 - **Skills**: höchstens 10, damit das Kontingent nicht leidet. Ein neuer kommt nur rein, wenn ein anderer rausfliegt.
