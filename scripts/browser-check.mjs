@@ -21,6 +21,7 @@ const geraete = [
   ['Handy', { ...devices['iPhone 14'] }],
 ];
 let fehler = 0;
+const gesperrt = new Set();
 
 for (const url of urls) {
   for (const [name, optionen] of geraete) {
@@ -30,7 +31,15 @@ for (const url of urls) {
     // «Failed to load resource» kommt unten genauer mit Adresse, darum hier auslassen.
     page.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) funde.add(`Konsole: ${m.text().slice(0, 160)}`); });
     page.on('pageerror', (e) => funde.add(`Skriptfehler: ${String(e.message).slice(0, 160)}`));
-    page.on('requestfailed', (r) => funde.add(`Lädt nicht: ${r.url().slice(0, 120)} (${r.failure()?.errorText ?? ''})`));
+    page.on('requestfailed', (r) => {
+      const grund = r.failure()?.errorText ?? '';
+      // Fremde Adresse, die das Netzwerk dieser Umgebung nicht durchlässt: kein Fehler der Seite, aber auch nicht geprüft.
+      if (/ERR_TUNNEL_CONNECTION_FAILED/.test(grund) && new URL(r.url()).host !== new URL(url).host) {
+        gesperrt.add(new URL(r.url()).host);
+        return;
+      }
+      funde.add(`Lädt nicht: ${r.url().slice(0, 120)} (${grund})`);
+    });
     page.on('response', (r) => { if (r.status() >= 400 && r.url() !== url) funde.add(`Status ${r.status()}: ${r.url().slice(0, 120)}`); });
     await page.addInitScript(() => {
       window.__csp = [];
@@ -71,4 +80,8 @@ for (const url of urls) {
   }
 }
 await browser.close();
+if (gesperrt.size) {
+  console.log(`Hinweis Nicht prüfbar: ${[...gesperrt].join(', ')}. Das Netzwerk dieser Umgebung lässt diese Adresse nicht durch.`);
+  console.log('        Adresse für die Umgebung freigeben und erneut prüfen, oder dem Inhaber sagen, dass dieser Teil ungeprüft ist.');
+}
 process.exit(fehler ? 1 : 0);

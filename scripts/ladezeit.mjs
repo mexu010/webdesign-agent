@@ -52,10 +52,12 @@ async function lauf() {
   await page.addInitScript(() => {
     window.__lcp = 0;
     window.__lcpWas = '';
+    window.__lcpGeladen = 0;
     window.__cls = 0;
     new PerformanceObserver((l) => {
       for (const e of l.getEntries()) {
         window.__lcp = e.startTime;
+        window.__lcpGeladen = e.loadTime || 0;
         const el = e.element;
         const name = el ? `<${el.tagName.toLowerCase()}${el.className ? ` class="${String(el.className).slice(0, 40)}"` : ''}>` : 'unbekannt';
         window.__lcpWas = e.url ? `${name} ${e.url.split('/').slice(-2).join('/')}` : `${name} (Text)`;
@@ -70,7 +72,7 @@ async function lauf() {
   await page.goto(url, { waitUntil: 'load', timeout: 90000 });
   const geladen = Date.now() - start;
   await page.waitForTimeout(3000);
-  const werte = await page.evaluate(() => ({ lcp: window.__lcp, was: window.__lcpWas, cls: window.__cls }));
+  const werte = await page.evaluate(() => ({ lcp: window.__lcp, was: window.__lcpWas, geladenBild: window.__lcpGeladen, cls: window.__cls }));
   await context.close();
   return { ...werte, kb: Math.round(bytes / 1024), anfragen, geladen, gross };
 }
@@ -92,6 +94,10 @@ const zeile = (name, wert, grenze, text) =>
 console.log(`Seite: ${url}`);
 zeile('LCP ms', Math.round(mitte.lcp), GRENZEN.lcp, `${Math.round(mitte.lcp)} ms, mittlerer von ${LAEUFE} Läufen (${laeufe.map((l) => Math.round(l.lcp)).join(', ')})`);
 console.log(`  Grösstes Element: ${mitte.was}`);
+// Bild längst geladen, aber spät sichtbar: dann bremst eine Einblend-Animation oder Rechenzeit, nicht das Netz.
+if (mitte.geladenBild && mitte.lcp - mitte.geladenBild > 500) {
+  console.log(`  Das Bild ist nach ${Math.round(mitte.geladenBild)} ms geladen, sichtbar erst nach ${Math.round(mitte.lcp)} ms. Die Differenz ist Einblend-Animation oder Rechenzeit.`);
+}
 if (langsamster.lcp > GRENZEN.lcp && mitte.lcp <= GRENZEN.lcp) {
   console.log(`  Hinweis: ein Lauf lag über der Grenze (${Math.round(langsamster.lcp)} ms, ${langsamster.was}). Kommt das bei jeder Messung vor, der Ursache nachgehen.`);
 }
