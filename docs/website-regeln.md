@@ -119,9 +119,13 @@ Stattdessen: eine Sache pro Seite darf auffallen, der Rest bleibt ruhig.
 - Lokal ansehen mit `node scripts/vorschau.mjs <ordner>` (liefert Header und 404-Seite wie das Hosting).
 - Im echten Browser prüfen: `node scripts/browser-check.mjs <url> [weitere urls]` meldet Fehler in der Konsole, blockierten Code,
   Dateien, die nicht laden, und seitliches Überlaufen auf dem Handy. Jeden Fund sofort beheben.
-- Ladezeit messen: `node scripts/ladezeit.mjs <url>` (langsames Handy, langsames 4G). Grenzen: grösstes Element sichtbar
-  nach höchstens 2.5 s, kein Springen (CLS höchstens 0.1), erste Ansicht höchstens 1500 KB. Wird eine Grenze gerissen: beheben, dann zeigen.
-  Übliche Ursachen: Hero-Bild zu gross oder nicht vorgeladen, Bilder unter dem ersten Bildschirm ohne `loading="lazy"`, zu viele Schriften.
+- Ladezeit messen: `node scripts/ladezeit.mjs <url>` (langsames Handy, langsames 4G, drei Läufe, der mittlere zählt). Grenzen: grösstes Element
+  sichtbar nach höchstens 2.5 s, kein Springen (CLS höchstens 0.1), erste Ansicht höchstens 1500 KB. Wird eine Grenze gerissen: beheben, dann zeigen.
+  Das Skript nennt das grösste Element. Übliche Ursachen: Hero-Bild zu gross oder nicht vorgeladen, Bilder unter dem ersten Bildschirm
+  ohne `loading="lazy"`, zu viele Schriften.
+- Hero-Bild in zwei Grössen ausliefern (`srcset` und `sizes` am Bild, `imagesrcset` und `imagesizes` am Vorlade-Link): Handys brauchen
+  selten mehr als die doppelte Darstellungsbreite. Danach prüfen, dass jedes Gerät genau eine Datei lädt.
+- Die Ladezeit auf der echten Adresse ist langsamer als lokal (Verbindungsaufbau, alles teilt sich eine Leitung). Nach dem Deploy dort nachmessen.
 
 ## 10. Abschluss: Sicherheit und volles Programm
 

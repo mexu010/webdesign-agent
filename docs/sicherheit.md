@@ -44,6 +44,17 @@ A+ gibt es nur ohne `'unsafe-inline'` und `'unsafe-eval'`. Das heisst für den B
 - Fremde Skripte vermeiden. Geht es nicht anders: genaue Adresse freigeben und `integrity` am Skript setzen.
 - Nach jeder Änderung an der CSP die Seite im Browser öffnen und die Konsole lesen: Eine zu strenge CSP macht die Seite kaputt, ohne dass es ein Test meldet.
 
+## Was das Hosting von selbst einbaut
+
+Manche Anbieter schieben erst auf der echten Adresse Code in die Seite. Lokal sieht man das nicht, darum nach jedem Deploy
+`node scripts/pruefen.mjs <echte adresse>` laufen lassen: Der Browser-Test meldet es als «CSP blockiert …».
+
+- Cloudflare Web Analytics: Cloudflare fügt ein Skript von `static.cloudflareinsights.com` ein. Eine strenge CSP blockiert es,
+  die Konsole zeigt auf jeder Seite einen Fehler. Ob die Seite eine Besucher-Statistik haben soll, entscheidet der Inhaber:
+  - Ja: in der CSP `script-src 'self' https://static.cloudflareinsights.com` und `connect-src 'self' https://cloudflareinsights.com`
+    freigeben und die Statistik in der Datenschutzerklärung nennen. Die Note bleibt A+ (Cloudflare setzt `integrity` am Skript).
+  - Nein: der Inhaber schaltet Web Analytics im Cloudflare-Dashboard aus.
+
 ## Was nie öffentlich sein darf
 
 `/.env`, `/.git/`, `wrangler.jsonc`, `package.json`, `README.md`, `PROJEKT.md`. Das Skript ruft sie ab und meldet jede, die antwortet.
@@ -67,6 +78,7 @@ Formular, Login, Datenbank, API oder Zahlung: Skill `security-audit` als gezielt
 
 ## Rund um die Domain (macht der Inhaber im Dashboard, der Agent erklärt die Schritte)
 
-- «Immer HTTPS» an, TLS mindestens 1.2.
+- «Immer HTTPS» an, TLS mindestens 1.2. Cloudflare: Domain wählen, SSL/TLS, Edge Certificates, «Always Use HTTPS» einschalten.
+  Fehlt das, zieht Mozilla Observatory 20 Punkte ab («redirection») und die Note bleibt bei B+, auch wenn alle Header stimmen.
 - Zwei-Faktor für GitHub, Hosting und Domain-Anbieter.
 - Verschickt die Domain E-Mails: SPF, DKIM und DMARC setzen, damit niemand im Namen des Kunden Mails fälschen kann.
