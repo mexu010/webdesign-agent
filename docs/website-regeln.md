@@ -14,7 +14,7 @@ SEO und GEO sind bewusst weggelassen.
    ohne konkrete Vorlage zuerst Vorbilder sammeln und zeigen (Abschnitt 2), nicht raten.
 3. Section für Section bauen, nie alles in einem Wurf. Je Section 3 Varianten mit Screenshots, der Inhaber wählt.
 4. Jede Kundenseite bekommt eigene Schrift und eigene Buttons. Nichts von einer anderen Kundenseite übernehmen.
-5. Vor dem Zeigen prüfen (Abschnitt 9), vor dem Deploy Sicherheit und volles Programm prüfen (Abschnitt 10).
+5. Vor dem Zeigen prüfen (Abschnitt 9). Geht die Seite auf das Ende zu: von selbst den Abschluss machen, also alles prüfen und jeden Fund beheben (Abschnitt 10).
 
 ## 2. Inspiration holen (vor jeder Section, vor jedem Element)
 
@@ -117,13 +117,22 @@ Stattdessen: eine Sache pro Seite darf auffallen, der Rest bleibt ruhig.
 - Lange Namen, leere Felder und sehr kurze Texte ausprobieren: nichts darf umbrechen oder überlaufen.
 - Nichts springt beim Laden (Bilder mit festen Massen, Schrift mit `font-display: swap`).
 - Lokal ansehen mit `node scripts/vorschau.mjs <ordner>` (liefert Header und 404-Seite wie das Hosting).
+- Im echten Browser prüfen: `node scripts/browser-check.mjs <url> [weitere urls]` meldet Fehler in der Konsole, blockierten Code,
+  Dateien, die nicht laden, und seitliches Überlaufen auf dem Handy. Jeden Fund sofort beheben.
 - Ladezeit messen: `node scripts/ladezeit.mjs <url>` (langsames Handy, langsames 4G). Grenzen: grösstes Element sichtbar
   nach höchstens 2.5 s, kein Springen (CLS höchstens 0.1), erste Ansicht höchstens 1500 KB. Wird eine Grenze gerissen: beheben, dann zeigen.
   Übliche Ursachen: Hero-Bild zu gross oder nicht vorgeladen, Bilder unter dem ersten Bildschirm ohne `loading="lazy"`, zu viele Schriften.
 
-## 10. Sicherheit und volles Programm vor jedem Deploy
+## 10. Abschluss: Sicherheit und volles Programm
 
-- `node scripts/pruefen.mjs <url>` muss «Alles erfüllt» melden. Das Skript prüft Sicherheit (Note), das volle Programm und die Ladezeit.
+Der Abschluss startet von selbst, sobald die Seite auf das Ende zugeht (wann genau, steht in `CLAUDE.md`, Abschnitt «Abschluss»).
+
+- `node scripts/pruefen.mjs <url>` muss «Alles erfüllt» melden. Das Skript geht von der Startseite aus alle Unterseiten durch und prüft
+  Sicherheit (Note), das volle Programm, den echten Browser auf Desktop und Handy und die Ladezeit.
+  `--schnell` lässt Browser und Ladezeit weg (für eine Zwischenkontrolle in ein paar Sekunden).
+- Prüfen heisst beheben: jeden Punkt mit `FEHLT` beheben und erneut prüfen, bis nichts mehr offen ist. Nur was den Inhaber braucht
+  (Inhalte, grössere Design-Entscheide, Konten, Geld), kommt als kurze Liste zu ihm.
+- Nach dem Deploy mit der echten Adresse wiederholen und die gemessenen Noten melden.
 - Sicherheit: Ziel ist Note A+. Wie man sie erreicht, steht in `docs/sicherheit.md`. Von Anfang an so bauen
   (CSS und JavaScript in eigenen Dateien, keine Inline-Attribute), nachträglich ist es teuer.
 - Volles Programm: `docs/fertig-liste.md` (eigene 404-Seite, Favicon, Vorschau beim Teilen, Impressum, Datenschutz und mehr).

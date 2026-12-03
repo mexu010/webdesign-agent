@@ -2,6 +2,7 @@
 
 Eine Seite gilt erst als fertig, wenn `node scripts/pruefen.mjs <url>` «Alles erfüllt» meldet und die Punkte «von Hand» abgehakt sind.
 Lokal prüfen mit `node scripts/vorschau.mjs <ordner>`: Diese Vorschau liefert Header und 404-Seite wie das Hosting.
+Das Skript prüft jede Unterseite, die von der Startseite aus verlinkt ist. Meldet es `FEHLT`, wird der Punkt behoben und neu geprüft.
 
 ## Pflicht bei jeder Seite (prüft das Skript)
 

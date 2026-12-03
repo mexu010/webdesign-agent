@@ -38,15 +38,38 @@ Der Inhaber muss Skills nicht nennen. Bei jeder Arbeit an einer Website:
    Logo, Wortmarke, Favicon oder App-Icon: Skill `logo-maker`.
 4. Hover, Bewegung, kleine Details: Skill `emil-design-eng`.
 5. Vor dem Zeigen: Skill `web-design-guidelines` über die geänderten Dateien, dann `node scripts/pruefen.mjs <url>` gegen die lokale Vorschau
-   (`node scripts/vorschau.mjs <ordner>`), dann Screenshots.
-6. Vor jedem Deploy: `node scripts/pruefen.mjs <url>` muss «Alles erfüllt» melden, Sicherheit mit Note A+ (`docs/sicherheit.md`),
-   das volle Programm nach `docs/fertig-liste.md`. Hat die Seite Formulare, Login, Datenbank, API oder Zahlungen: Skill `security-audit`
-   als gezielte Review, Funde beheben, erst dann deployen. Im Abschluss melden, was gemessen wurde und was noch offen ist.
-   Nie eine Note nennen, die nicht gemessen wurde.
+   (`node scripts/vorschau.mjs <ordner>`), dann Screenshots. Mitten im Bau dürfen Punkte offen bleiben, die erst am Schluss kommen
+   (Sicherheits-Header, 404-Seite, Impressum). Kaputtes (Fehler im Browser, Überlauf auf dem Handy) wird sofort behoben.
+6. Abschluss, von selbst: Sobald eine Seite auf das Ende zugeht, den ganzen Abschluss ohne Aufforderung starten (Abschnitt «Abschluss» unten).
+   Der Inhaber muss nicht danach fragen. Hat die Seite Formulare, Login, Datenbank, API oder Zahlungen: zusätzlich Skill `security-audit`
+   als gezielte Review. Nie eine Note nennen, die nicht gemessen wurde.
 7. Bei Widerspruch gilt diese Reihenfolge: was der Inhaber im Chat sagt, dann diese Datei, dann freigegebene Designregeln des einzelnen Projekts
    (im Repo der Seite), dann `docs/website-regeln.md`, zuletzt die Skills. Einen echten Widerspruch dem Inhaber kurz melden.
 8. Nach der Arbeit `PROJEKT.md` im Repo der Seite nachführen. Die Datei darf nicht mit der Website veröffentlicht werden:
    ausserhalb des veröffentlichten Ordners ablegen oder vom Hosting ausschliessen (z. B. `.assetsignore`).
+
+## Abschluss: prüfen heisst beheben
+
+Eine Seite geht auf das Ende zu, wenn eines davon zutrifft: alle geplanten Sections stehen und sind freigegeben; der Inhaber spricht von
+online gehen, Domain oder «fertig»; es sind nur noch Kleinigkeiten offen; eine Seite, die schon online ist, wurde geändert.
+Dann läuft dieser Ablauf von selbst:
+
+1. `node scripts/pruefen.mjs <url>` gegen die lokale Vorschau. Das Skript prüft alle Unterseiten: Sicherheit mit Note, volles Programm
+   (`docs/fertig-liste.md`), echter Browser auf Desktop und Handy, Ladezeit.
+2. Jeden Punkt mit `FEHLT` beheben, nicht nur melden. Danach erneut prüfen. Das wiederholen, bis «Alles erfüllt» und Note A+ dastehen.
+   Dasselbe gilt für Funde aus `web-design-guidelines`, `security-audit` und für alles, was beim Arbeiten auffällt: sehen heisst beheben.
+3. Nach jeder Behebung sicherstellen, dass nichts kaputtging: Screenshots vorher und nachher vergleichen, `node scripts/browser-check.mjs <urls>`.
+   Eine strengere CSP macht eine Seite still kaputt, wenn noch `<style>`, `style="…"` oder Inline-Skripte im HTML stehen (`docs/sicherheit.md`).
+4. Deployen, dann `node scripts/pruefen.mjs <echte adresse>` wiederholen. Dort kommt die Note von Mozilla Observatory dazu.
+5. Dem Inhaber kurz melden: was behoben wurde, welche Noten gemessen wurden, Screenshot von allem, was sichtbar anders ist.
+
+Nur diese Dinge bleiben offen und kommen als kurze Liste «braucht dich» zum Inhaber:
+
+- Inhalte, die nur er hat (Adresse fürs Impressum, Rechtstexte, echte Fotos).
+- Entscheidungen, die das Aussehen deutlich ändern. Kleine Ergänzungen im bestehenden Stil selbst machen und per Screenshot zeigen.
+- Konten, Domain, DNS, 2FA und alles, was Geld kostet.
+
+Eine Prüfung nie lockern, damit sie besteht. Stimmt eine Meldung nicht (falscher Alarm), das Skript korrigieren und dem Inhaber sagen.
 
 ## Kontingent schonen
 

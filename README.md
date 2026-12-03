@@ -15,7 +15,8 @@ Die Websites selbst liegen in eigenen Repos. Hier steht nichts über einzelne Ku
 | `docs/PROJEKT-vorlage.md` | Vorlage für die Notizen zu einer Kundenseite |
 | `.claude/skills/` | 10 Skills (Design, Logo, Sicherheit, Arbeit). Quellen in `.claude/skills/README.md` |
 | `inspiration/` | Sammlung von Vorbildern, die gefallen haben |
-| `scripts/pruefen.mjs` | prüft eine Seite: Sicherheit mit Note, volles Programm, Ladezeit |
+| `scripts/pruefen.mjs` | prüft alle Unterseiten: Sicherheit mit Note, volles Programm, echter Browser, Ladezeit |
+| `scripts/browser-check.mjs` | öffnet Seiten auf Desktop und Handy und meldet Fehler, Blockiertes und Überlauf |
 | `scripts/vorschau.mjs` | lokale Vorschau mit Headern und 404-Seite wie beim Hosting |
 | `scripts/ladezeit.mjs` | misst die Ladezeit auf einem langsamen Handy |
 | `scripts/farben.mjs` | prüft den Kontrast einer Farbpalette |
@@ -32,7 +33,7 @@ Man muss keinen Skill nennen. Bei jeder Arbeit an einer Website läuft dieser Ab
 | 3 | Richtung festlegen, 3 verschiedene Varianten bauen | `frontend-design`, `hallmark`, `prototype` |
 | 4 | Hover, Bewegung, kleine Details | `emil-design-eng` |
 | 5 | Kontrolle, Screenshots in allen Grössen | `web-design-guidelines`, `scripts/pruefen.mjs` |
-| 6 | Vor dem Deploy: Sicherheit Note A+, volles Programm, Ladezeit | `scripts/pruefen.mjs`, bei Formular/Login/API zusätzlich `security-audit` |
+| 6 | Gegen Ende, von selbst: alles prüfen und jeden Fund beheben, bis Sicherheit Note A+ und nichts mehr offen ist | `scripts/pruefen.mjs`, bei Formular/Login/API zusätzlich `security-audit` |
 | 7 | Stand in `PROJEKT.md` der Seite nachführen | – |
 
 ## Installieren
@@ -88,7 +89,7 @@ Chat im Repo `webdesign-agent` starten, Website-Repo dazunehmen, dann normal sch
 
 - «Bau die Section Preise für meine Seite. Zielgruppe sind ältere Leute.»
 - «Zeig mir Vorbilder für einen Kontakt-Button, der nicht nach Standard aussieht.»
-- «Prüf die Seite vor dem Deploy.»
+- «Prüf die Seite und behebe alles.» (Gegen Ende einer Seite macht Claude das auch von selbst.)
 - «Mach ein Logo für die Firma. Zeig mir zuerst Vorbilder.»
 
 Je früher du eine Vorlage schickst (Screenshot einer Seite, die dir gefällt), desto besser wird das Ergebnis.
