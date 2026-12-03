@@ -33,10 +33,14 @@ Der Inhaber muss Skills nicht nennen. Bei jeder Arbeit an einer Website:
 2. Inspiration holen: Hat der Inhaber keinen Screenshot geschickt, mindestens 8 echte Vorbilder sammeln (MotionSites, echte Websites im Browser,
    `inspiration/`) und dem Inhaber zeigen, bevor gebaut wird. Varianten nie aus dem eigenen Kopf. Genauer Ablauf in `docs/website-regeln.md`.
 3. Neue Seite oder Section: Skill `frontend-design` für die Richtung, `hallmark` für neue Seiten, `prototype` für die 3 Varianten.
+   Logo, Wortmarke, Favicon oder App-Icon: Skill `logo-maker`.
 4. Hover, Bewegung, kleine Details: Skill `emil-design-eng`.
-5. Vor dem Zeigen: Skill `web-design-guidelines` über die geänderten Dateien, Ladezeit mit `node scripts/ladezeit.mjs <url>`, dann Screenshots.
-6. Vor jedem Deploy: Sicherheits-Kurzliste aus `docs/website-regeln.md` abarbeiten. Hat die Seite Formulare, Login, Datenbank, API oder Zahlungen:
-   Skill `security-audit` als gezielte Review, Funde beheben, erst dann deployen. Im Abschluss kurz melden, was geprüft wurde.
+5. Vor dem Zeigen: Skill `web-design-guidelines` über die geänderten Dateien, dann `node scripts/pruefen.mjs <url>` gegen die lokale Vorschau
+   (`node scripts/vorschau.mjs <ordner>`), dann Screenshots.
+6. Vor jedem Deploy: `node scripts/pruefen.mjs <url>` muss «Alles erfüllt» melden, Sicherheit mit Note A+ (`docs/sicherheit.md`),
+   das volle Programm nach `docs/fertig-liste.md`. Hat die Seite Formulare, Login, Datenbank, API oder Zahlungen: Skill `security-audit`
+   als gezielte Review, Funde beheben, erst dann deployen. Im Abschluss melden, was gemessen wurde und was noch offen ist.
+   Nie eine Note nennen, die nicht gemessen wurde.
 7. Bei Widerspruch gilt diese Reihenfolge: was der Inhaber im Chat sagt, dann diese Datei, dann freigegebene Designregeln des einzelnen Projekts
    (im Repo der Seite), dann `docs/website-regeln.md`, zuletzt die Skills. Einen echten Widerspruch dem Inhaber kurz melden.
 8. Nach der Arbeit `PROJEKT.md` im Repo der Seite nachführen. Die Datei darf nicht mit der Website veröffentlicht werden:
@@ -44,7 +48,7 @@ Der Inhaber muss Skills nicht nennen. Bei jeder Arbeit an einer Website:
 
 ## Kontingent schonen
 
-- Höchstens 10 Skills in `.claude/skills/`. Ein neuer kommt nur rein, wenn ein anderer rausfliegt.
+- Höchstens 10 Skills in `.claude/skills/` (aktuell 10). Ein neuer kommt nur rein, wenn ein anderer rausfliegt.
 - Einen Skill erst laden, wenn sein Schritt dran ist, nicht alle auf einmal.
 - Breite Suchen und viel Lesen an einen Subagent abgeben. Befehlsausgaben kürzen (`head`, `cut`, `--jq`).
 - Screenshots zur eigenen Kontrolle klein halten, gross nur für den Inhaber.

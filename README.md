@@ -10,10 +10,15 @@ Die Websites selbst liegen in eigenen Repos. Hier steht nichts über einzelne Ku
 |---|---|
 | `CLAUDE.md` | Anweisungen für Claude. Werden automatisch geladen, wenn der Chat in diesem Repo startet. |
 | `docs/website-regeln.md` | Ablauf, Inspiration, Aufbau, Abstände, Bewegung, Prüfen, Sicherheit, Domain |
+| `docs/sicherheit.md` | wie eine Seite die Sicherheitsnote A+ erreicht |
+| `docs/fertig-liste.md` | das volle Programm: 404-Seite, Favicon, Vorschau beim Teilen und mehr |
 | `docs/PROJEKT-vorlage.md` | Vorlage für die Notizen zu einer Kundenseite |
-| `.claude/skills/` | 9 Skills (Design, Sicherheit, Arbeit). Quellen in `.claude/skills/README.md` |
+| `.claude/skills/` | 10 Skills (Design, Logo, Sicherheit, Arbeit). Quellen in `.claude/skills/README.md` |
 | `inspiration/` | Sammlung von Vorbildern, die gefallen haben |
+| `scripts/pruefen.mjs` | prüft eine Seite: Sicherheit mit Note, volles Programm, Ladezeit |
+| `scripts/vorschau.mjs` | lokale Vorschau mit Headern und 404-Seite wie beim Hosting |
 | `scripts/ladezeit.mjs` | misst die Ladezeit auf einem langsamen Handy |
+| `vorlagen/` | fertige Sicherheits-Header für Cloudflare und Vercel |
 
 ## Was Claude damit automatisch macht
 
@@ -25,8 +30,8 @@ Man muss keinen Skill nennen. Bei jeder Arbeit an einer Website läuft dieser Ab
 | 2 | Mindestens 8 echte Vorbilder sammeln und zeigen, du wählst | Browser, MotionSites (falls verbunden), `inspiration/` |
 | 3 | Richtung festlegen, 3 verschiedene Varianten bauen | `frontend-design`, `hallmark`, `prototype` |
 | 4 | Hover, Bewegung, kleine Details | `emil-design-eng` |
-| 5 | Kontrolle, Ladezeit, Screenshots in allen Grössen | `web-design-guidelines`, `scripts/ladezeit.mjs` |
-| 6 | Sicherheit vor jedem Deploy | Kurzliste, bei Formular/Login/API zusätzlich `security-audit` |
+| 5 | Kontrolle, Screenshots in allen Grössen | `web-design-guidelines`, `scripts/pruefen.mjs` |
+| 6 | Vor dem Deploy: Sicherheit Note A+, volles Programm, Ladezeit | `scripts/pruefen.mjs`, bei Formular/Login/API zusätzlich `security-audit` |
 | 7 | Stand in `PROJEKT.md` der Seite nachführen | – |
 
 ## Installieren
@@ -70,8 +75,7 @@ Node 22 oder neuer. Die zwei mittleren Befehle braucht es nur für Screenshots u
 Wenn du kein zweites Repo willst, kopiere diese Teile in dein Projekt:
 
 - `.claude/skills/` nach `.claude/skills/`
-- `docs/website-regeln.md`, `docs/PROJEKT-vorlage.md`
-- `scripts/ladezeit.mjs`
+- die Ordner `docs/`, `scripts/` und `vorlagen/`
 - die Abschnitte aus `CLAUDE.md` in deine eigene `CLAUDE.md`
 
 Am einfachsten sagst du deinem Claude:
@@ -84,6 +88,7 @@ Chat im Repo `webdesign-agent` starten, Website-Repo dazunehmen, dann normal sch
 - «Bau die Section Preise für meine Seite. Zielgruppe sind ältere Leute.»
 - «Zeig mir Vorbilder für einen Kontakt-Button, der nicht nach Standard aussieht.»
 - «Prüf die Seite vor dem Deploy.»
+- «Mach ein Logo für die Firma. Zeig mir zuerst Vorbilder.»
 
 Je früher du eine Vorlage schickst (Screenshot einer Seite, die dir gefällt), desto besser wird das Ergebnis.
 
@@ -99,12 +104,12 @@ Je früher du eine Vorlage schickst (Screenshot einer Seite, die dir gefällt), 
 
 1. Lies `CLAUDE.md`, `docs/website-regeln.md` und `.claude/skills/README.md` in diesem Repo.
 2. Prüfe im Zielprojekt, was es schon gibt: `CLAUDE.md`, `.claude/skills/`, `docs/`, `scripts/`. Überschreibe nichts, ohne zu fragen.
-3. Kopiere die neun Skill-Ordner nach `.claude/skills/`. Gibt es dort schon einen Skill mit gleichem Namen, frag den Benutzer, welcher bleibt.
-4. Kopiere `docs/website-regeln.md`, `docs/PROJEKT-vorlage.md` und `scripts/ladezeit.mjs`. Passe die Pfade an, falls das Projekt andere Ordner nutzt.
+3. Kopiere die zehn Skill-Ordner nach `.claude/skills/`. Gibt es dort schon einen Skill mit gleichem Namen, frag den Benutzer, welcher bleibt.
+4. Kopiere den Ordner `docs/`, den Ordner `scripts/` und den Ordner `vorlagen/`. Passe die Pfade an, falls das Projekt andere Ordner nutzt.
 5. Hänge die Abschnitte «Zusammenarbeit», «Design», «Website-Bau: gilt automatisch» und «Kontingent schonen» an die `CLAUDE.md` des Zielprojekts an.
    Widerspricht eine bestehende Regel dort einer neuen, zeig dem Benutzer beide und lass ihn wählen.
 6. Lege `PROJEKT.md` aus der Vorlage an und erfrage die Lücken (Zielgruppe, Schrift, Farben, Hosting).
-7. Teste: `node scripts/ladezeit.mjs <url der lokalen Seite>` muss drei Messwerte ausgeben.
+7. Teste: `node scripts/vorschau.mjs <ordner der seite>` starten, dann muss `node scripts/pruefen.mjs http://localhost:4000/` eine Note und eine Liste ausgeben.
 8. Melde kurz, was kopiert wurde, was schon vorhanden war und was der Benutzer noch entscheiden muss.
 
 ## Lizenzen

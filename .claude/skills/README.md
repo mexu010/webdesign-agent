@@ -9,6 +9,7 @@ Design
   (der Abschnitt «Initial Response» ist entfernt, damit der Skill sofort arbeitet)
 - `web-design-guidelines` – https://github.com/vercel-labs/agent-skills – Review gegen feste Regeln, Barrierefreiheit
 - `prototype` – https://github.com/mattpocock/skills – Varianten zum Auswählen
+- `logo-maker` – selbst geschrieben – Logos, Wortmarken und Favicons mit Vorbildern, 3 Konzepten und Probe-Blatt
 
 Sicherheit
 - `security-audit` – https://github.com/cloudflare/security-audit-skill

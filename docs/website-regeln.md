@@ -92,30 +92,19 @@ Stattdessen: eine Sache pro Seite darf auffallen, der Rest bleibt ruhig.
 - Skill `web-design-guidelines` über die geänderten Dateien (Fokus, Formulare, Bilder, Barrierefreiheit).
 - Lange Namen, leere Felder und sehr kurze Texte ausprobieren: nichts darf umbrechen oder überlaufen.
 - Nichts springt beim Laden (Bilder mit festen Massen, Schrift mit `font-display: swap`).
+- Lokal ansehen mit `node scripts/vorschau.mjs <ordner>` (liefert Header und 404-Seite wie das Hosting).
 - Ladezeit messen: `node scripts/ladezeit.mjs <url>` (langsames Handy, langsames 4G). Grenzen: grösstes Element sichtbar
   nach höchstens 2.5 s, kein Springen (CLS höchstens 0.1), erste Ansicht höchstens 1500 KB. Wird eine Grenze gerissen: beheben, dann zeigen.
   Übliche Ursachen: Hero-Bild zu gross oder nicht vorgeladen, Bilder unter dem ersten Bildschirm ohne `loading="lazy"`, zu viele Schriften.
 
-## 9. Sicherheit vor jedem Deploy
+## 9. Sicherheit und volles Programm vor jedem Deploy
 
-Kurzliste für jede Seite, auch für rein statische:
-
-- Keine Schlüssel im Browser-Code. Build-Ausgabe nach `sk-`, `sk_live`, `key`, `secret`, `token` durchsuchen.
-- Variablen mit `VITE_` oder `NEXT_PUBLIC_` landen im Browser: dort nie etwas Geheimes.
-- `https://domain/.env` und `/.git/config` müssen 404 geben. Bots testen das ständig.
-- Bezahlte APIs nur vom Server oder einer Edge-Funktion aufrufen, nie aus dem Browser.
-- Bei jedem bezahlten Dienst ein hartes Ausgabenlimit setzen, nicht nur eine Warnung.
-- Ein einmal sichtbarer Schlüssel gilt als verloren: sofort ersetzen.
-- Security-Header setzen: CSP, `frame-ancestors`, `X-Content-Type-Options`, `Referrer-Policy`, HSTS.
-- Formulare: Prüfung auf dem Server, Rate-Limit, Spam-Schutz. Eingaben nie ungeprüft ausgeben (XSS) oder in Abfragen bauen (SQL-Injection).
-- Login und Daten: Rechte auf dem Server prüfen, Row Level Security an, Cookies mit `HttpOnly`, `Secure`, `SameSite`, Tokens laufen ab.
-- Datei-Uploads: Typ und Grösse prüfen, nie im Web-Ordner ausführbar ablegen.
-- Abhängigkeiten: `npm audit` ohne kritische Funde.
-- Konten des Inhabers (GitHub, Cloudflare, Vercel, Supabase): Zwei-Faktor an.
-- Datenschutz: Impressum und Datenschutzerklärung vorhanden, Schriften selbst gehostet, kein Tracking ohne Einwilligung.
-
-Sobald eine Seite Formulare, Login, Datenbank, API oder Zahlungen hat: zusätzlich den Skill `security-audit`
-als gezielte Review laufen lassen und die Funde beheben, bevor deployt wird. Was geprüft wurde, im Repo der jeweiligen Seite festhalten.
+- `node scripts/pruefen.mjs <url>` muss «Alles erfüllt» melden. Das Skript prüft Sicherheit (Note), das volle Programm und die Ladezeit.
+- Sicherheit: Ziel ist Note A+. Wie man sie erreicht, steht in `docs/sicherheit.md`. Von Anfang an so bauen
+  (CSS und JavaScript in eigenen Dateien, keine Inline-Attribute), nachträglich ist es teuer.
+- Volles Programm: `docs/fertig-liste.md` (eigene 404-Seite, Favicon, Vorschau beim Teilen, Impressum, Datenschutz und mehr).
+- Formular, Login, Datenbank, API oder Zahlung: zusätzlich Skill `security-audit` als gezielte Review. Funde beheben, dann erst deployen.
+- Was gemessen wurde und was offen bleibt, in `PROJEKT.md` der Seite festhalten.
 
 ## 10. Domain
 
