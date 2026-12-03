@@ -126,6 +126,11 @@ Stattdessen: eine Sache pro Seite darf auffallen, der Rest bleibt ruhig.
 - Hero-Bild in zwei Grössen ausliefern (`srcset` und `sizes` am Bild, `imagesrcset` und `imagesizes` am Vorlade-Link): Handys brauchen
   selten mehr als die doppelte Darstellungsbreite. Danach prüfen, dass jedes Gerät genau eine Datei lädt.
 - Die Ladezeit auf der echten Adresse ist langsamer als lokal (Verbindungsaufbau, alles teilt sich eine Leitung). Nach dem Deploy dort nachmessen.
+- Schrift klein halten: Eine Schrift-Datei mit allen Gewichten und Ziffern-Varianten ist schnell über 70 KB. Auf langsamem Netz steht der Text
+  dann lange in der Ersatzschrift. Nur behalten, was die Seite nutzt (Gewichte, Merkmale, Zeichen), z. B. mit `fonttools`. Die neue Datei
+  bekommt einen neuen Namen (alte ist im Browser lange zwischengespeichert). Danach Pixel-Vergleich aller Seiten: Es darf sich nichts ändern.
+- Meldet die Messung ein Bild als grösstes Element, obwohl es längst geladen ist: zuerst die Ursache finden, dann ändern. Das Skript nennt,
+  wann Bild und Schrift ankommen. Nicht auf Verdacht Animationen kürzen.
 
 ## 10. Abschluss: Sicherheit und volles Programm
 

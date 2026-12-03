@@ -72,7 +72,13 @@ async function lauf() {
   await page.goto(url, { waitUntil: 'load', timeout: 90000 });
   const geladen = Date.now() - start;
   await page.waitForTimeout(3000);
-  const werte = await page.evaluate(() => ({ lcp: window.__lcp, was: window.__lcpWas, geladenBild: window.__lcpGeladen, cls: window.__cls }));
+  const werte = await page.evaluate(() => ({
+    lcp: window.__lcp,
+    was: window.__lcpWas,
+    geladenBild: window.__lcpGeladen,
+    cls: window.__cls,
+    schrift: Math.max(0, ...performance.getEntriesByType('resource').filter((e) => /\.woff2?(\?|$)/.test(e.name)).map((e) => e.responseEnd)),
+  }));
   await context.close();
   return { ...werte, kb: Math.round(bytes / 1024), anfragen, geladen, gross };
 }
@@ -94,12 +100,15 @@ const zeile = (name, wert, grenze, text) =>
 console.log(`Seite: ${url}`);
 zeile('LCP ms', Math.round(mitte.lcp), GRENZEN.lcp, `${Math.round(mitte.lcp)} ms, mittlerer von ${LAEUFE} Läufen (${laeufe.map((l) => Math.round(l.lcp)).join(', ')})`);
 console.log(`  Grösstes Element: ${mitte.was}`);
-// Bild längst geladen, aber spät sichtbar: dann bremst eine Einblend-Animation oder Rechenzeit, nicht das Netz.
+// Bild längst geladen, aber erst spät als sichtbar gezählt: dann bremst nicht das Bild selbst.
 if (mitte.geladenBild && mitte.lcp - mitte.geladenBild > 500) {
-  console.log(`  Das Bild ist nach ${Math.round(mitte.geladenBild)} ms geladen, sichtbar erst nach ${Math.round(mitte.lcp)} ms. Die Differenz ist Einblend-Animation oder Rechenzeit.`);
-}
-if (langsamster.lcp > GRENZEN.lcp && mitte.lcp <= GRENZEN.lcp) {
-  console.log(`  Hinweis: ein Lauf lag über der Grenze (${Math.round(langsamster.lcp)} ms, ${langsamster.was}). Kommt das bei jeder Messung vor, der Ursache nachgehen.`);
+  console.log(`  Das Bild ist nach ${Math.round(mitte.geladenBild)} ms geladen, als sichtbar gezählt erst nach ${Math.round(mitte.lcp)} ms.`);
+  if (mitte.schrift > mitte.geladenBild && Math.abs(mitte.lcp - mitte.schrift) < 400) {
+    console.log(`  Die Schrift kommt erst nach ${Math.round(mitte.schrift)} ms an: Mit dem Schriftwechsel zeichnet der Browser neu und zählt das Bild erst dann.`);
+    console.log('  Beheben: Schrift-Datei verkleinern (nur genutzte Gewichte und Merkmale), weniger gleichzeitig laden.');
+  } else {
+    console.log('  Ursache suchen: Einblend-Animation mit Verzögerung, viel Rechenzeit beim Start oder eine spät ankommende Schrift.');
+  }
 }
 zeile('CLS', Number(cls.toFixed(3)), GRENZEN.cls, cls.toFixed(3));
 zeile('Gewicht KB', schwerster.kb, GRENZEN.kb, `${schwerster.kb} KB in ${schwerster.anfragen} Anfragen`);
