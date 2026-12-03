@@ -1,7 +1,8 @@
 # WebDesign Agent – Hinweise für Agents
 
 Dieses Repo ist die Werkbank für alle Websites des Inhabers: Regeln, Skills, Vorbilder und Prüf-Skripte.
-Die Websites selbst liegen in eigenen Repos (Liste und Stand in `docs/projekte.md`). Vor der Arbeit das Repo der Seite zur Session hinzufügen.
+Die Websites selbst liegen in eigenen Repos. Vor der Arbeit das Repo der Seite zur Session hinzufügen.
+In diesem Repo steht nichts über einzelne Kunden: Stand und Eigenheiten einer Seite gehören in deren eigenes Repo (`PROJEKT.md`).
 
 ## Zusammenarbeit
 
@@ -27,7 +28,8 @@ Die Websites selbst liegen in eigenen Repos (Liste und Stand in `docs/projekte.m
 
 Der Inhaber muss Skills nicht nennen. Bei jeder Arbeit an einer Website:
 
-1. Zuerst `docs/website-regeln.md` und den Eintrag der Seite in `docs/projekte.md` lesen.
+1. Zuerst `docs/website-regeln.md` lesen, dann `PROJEKT.md` im Repo der Seite (Zielgruppe, Design, Stand, Offenes).
+   Fehlt die Datei: aus `docs/PROJEKT-vorlage.md` anlegen und die Lücken beim Inhaber erfragen.
 2. Inspiration holen: Hat der Inhaber keinen Screenshot geschickt, mindestens 8 echte Vorbilder sammeln (MotionSites, echte Websites im Browser,
    `inspiration/`) und dem Inhaber zeigen, bevor gebaut wird. Varianten nie aus dem eigenen Kopf. Genauer Ablauf in `docs/website-regeln.md`.
 3. Neue Seite oder Section: Skill `frontend-design` für die Richtung, `hallmark` für neue Seiten, `prototype` für die 3 Varianten.
@@ -37,7 +39,8 @@ Der Inhaber muss Skills nicht nennen. Bei jeder Arbeit an einer Website:
    Skill `security-audit` als gezielte Review, Funde beheben, erst dann deployen. Im Abschluss kurz melden, was geprüft wurde.
 7. Bei Widerspruch gilt diese Reihenfolge: was der Inhaber im Chat sagt, dann diese Datei, dann freigegebene Designregeln des einzelnen Projekts
    (im Repo der Seite), dann `docs/website-regeln.md`, zuletzt die Skills. Einen echten Widerspruch dem Inhaber kurz melden.
-8. Nach der Arbeit den Stand der Seite in `docs/projekte.md` nachführen.
+8. Nach der Arbeit `PROJEKT.md` im Repo der Seite nachführen. Die Datei darf nicht mit der Website veröffentlicht werden:
+   ausserhalb des veröffentlichten Ordners ablegen oder vom Hosting ausschliessen (z. B. `.assetsignore`).
 
 ## Kontingent schonen
 

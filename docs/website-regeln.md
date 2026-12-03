@@ -1,9 +1,9 @@
 # Website-Regeln
 
-Vor jedem Website-Bau lesen. Gilt für alle Kundenseiten (Liste in `docs/projekte.md`).
+Vor jedem Website-Bau lesen. Gilt für alle Kundenseiten.
 Die Regeln des Inhabers in `CLAUDE.md` (Vorlagen, Farben, Zielgruppe) gehen immer vor.
 
-Quelle: zehn Instagram-Beiträge, die der Inhaber am 03.12.2026 geschickt hat, plus eigene Erfahrung aus den Projekten.
+Quelle: Beiträge von Designern und Entwicklern (Stand 03.12.2026) plus eigene Erfahrung aus Projekten.
 SEO und GEO sind bewusst weggelassen.
 
 ## 1. Ablauf
