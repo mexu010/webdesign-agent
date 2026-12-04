@@ -47,6 +47,12 @@ Reihenfolge, die in den ersten Sekunden Vertrauen aufbaut:
 6. **Fragen** – die Ängste und Einwände beantworten.
 7. **Abschluss** – Nutzen-Überschrift plus ein klarer Button, dann Footer mit allen Links.
 
+Dazu gilt:
+
+- Weniger Auswahl, schnellere Entscheidung: pro Section eine Hauptaktion, wenige Punkte in der Navigation (Richtwert: höchstens sechs).
+- Stehen mehrere gleiche Dinge nebeneinander (Pakete, Preise), wird genau eines hervorgehoben.
+- Der Schluss bleibt hängen: Die Abschluss-Section und der Moment nach dem Absenden eines Formulars werden gestaltet, nicht Standard.
+
 ## 4. Abstände und Schrift
 
 - Eine Skala für alles: 4, 8, 16, 24, 32, 48 (auf dem 8er-Raster).
@@ -54,6 +60,7 @@ Reihenfolge, die in den ersten Sekunden Vertrauen aufbaut:
 - Pro Bildschirm höchstens drei Abstandswerte.
 - Innenabstand richtet sich nach der Schriftgrösse (em statt fixe Pixel bei Buttons und Pills).
 - Eine echte Schriftskala und ein einziger Kartenstil pro Seite. Zeilen kürzer als 80 Zeichen.
+- Der Haupt-Button ist das grösste klickbare Element im Blickfeld und liegt dort, wo Daumen oder Blick schon sind. Tippflächen mindestens 44 × 44 Pixel.
 
 ## 5. Farben
 
@@ -98,8 +105,23 @@ Stattdessen: eine Sache pro Seite darf auffallen, der Rest bleibt ruhig.
 - Eine grosse Bewegung in 2 bis 3 kurze Schritte teilen. Kurze Schritte wirken verspielt, eine lange Bewegung wirkt langsam.
 - Was hinzugefügt wird, reist sichtbar von dort, wo es getippt wurde, dorthin, wo es bleibt.
 - Auswahllisten öffnen sich beim Cursor, nicht in einer Ecke.
+- Tempo: kleine Reaktionen (Hover, Gedrückt) 100 bis 200 ms, Menüs und Auswahllisten 150 bis 250 ms, grosse Flächen (Dialog, Schublade) bis 500 ms.
+  Ein einmaliger Auftritt (Intro) darf länger sein.
+- Sofort antworten: Auf jede Handlung kommt innert 400 ms etwas Sichtbares. Dauert es länger (Formular senden, Inhalte laden),
+  zeigt der Button oder die Fläche sofort einen Zwischenstand.
+- Je öfter etwas benutzt wird, desto weniger Bewegung: Menü, Tabs, Filter und Galerie-Pfeile reagieren fast sofort.
+  Grosse Bewegung gehört zu dem, was man einmal sieht.
+- Nie gleichmässig (linear) bewegen, ausser bei Dauerläufen. Was erscheint, bremst am Schluss ab (`ease-out`).
+- Unterbrechbar: Hover weg heisst sofort zurück, ein Menü lässt sich schliessen, bevor es ganz offen ist.
+  Dafür `transition` statt fest ablaufender `@keyframes`. Keine Bewegung sperrt Scrollen oder Klicken.
+- Gruppen (Karten, Listenpunkte) kommen kurz nacheinander, je 30 bis 80 ms versetzt, nicht alle im selben Moment.
+- Fehler und Erfolg bekommen eine eigene kleine Reaktion (falsches Feld schüttelt kurz, gesendet zeigt einen Haken), nicht nur eine Farbe.
+- Für das eine Element, das auffallen darf: kurzes Ausholen vor der Bewegung, Nachschwingen danach, Bogen statt gerader Linie.
+  Nicht auf alles anwenden.
 - Nur `transform` und `opacity` animieren. Nie von `scale(0)` starten. `prefers-reduced-motion` beachten.
 - Auf Touch-Geräten gibt es kein Hover: Inhalte müssen auch per Tippen erreichbar sein.
+
+Genaue Werte und Beispiele: Skill `emil-design-eng`.
 
 ## 8. Dunkles Design
 
