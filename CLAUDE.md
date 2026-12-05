@@ -13,6 +13,7 @@ Die erste Antwort in einem neuen Chat beginnt so, egal was der Inhaber geschrieb
    Ist alles da: nichts dazu sagen. Fehlt etwas: ganz oben ein kurzer Kasten «Bitte zuerst einrichten», pro Punkt eine Zeile, was es bringt und wie:
    - MotionSites (wichtig, Vorlagen): auf claude.ai unter Einstellungen, Connectors verbinden. Ist er verbunden, mit `my_account` das
      Kontingent prüfen: Sind die freien Vorlagen aufgebraucht, das ebenfalls in den Kasten schreiben, mit dem Link aus der Antwort.
+     Suchen und die Vorschaubilder ansehen geht trotzdem, nur der fertige Prompt fehlt.
    - Figma (realitätsnahe Fotos über `generate_image`, kostet Figma-Credits): auf claude.ai unter Connectors verbinden.
    - Canva (Ersatz für Fotos, gibt erzeugte Bilder aber oft nur als kleine Vorschau heraus): auf claude.ai unter Connectors verbinden.
    - Playwright und Browser (Screenshots und Prüfungen): die Zeile aus `startcheck.mjs` wörtlich nennen.

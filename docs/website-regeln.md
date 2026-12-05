@@ -26,6 +26,10 @@ Varianten kommen aus echten Vorbildern, nicht aus dem Kopf.
    - Neue Seite: `find_designs`, die passendsten selbst auswählen.
    - Einzelne Section oder ein Element: `search_prompts` mit einer Beschreibung, `list_sections`. Passt dem Inhaber eine Richtung: `get_related_prompts` für Ähnliches.
    - Bewegter Hintergrund: `find_backgrounds`, den passendsten selbst auswählen.
+   - Suchen kostet nichts, nur `get_prompt` braucht Kontingent (ohne Abo 3 Vorlagen insgesamt). Jedes Suchergebnis hat eine `preview_url`:
+     ein Vorschaubild, oft bewegt. Diese Vorschauen wie jede andere Seite als Vorbild nehmen: `node scripts/vorbilder.mjs <ordner> <preview_url …>`
+     macht drei Momentaufnahmen, damit man auch die Bewegung sieht. Aufbau und Verhalten übernehmen, nie 1:1 nachbauen und nie das
+     Vorschaubild selbst in die Seite setzen. `get_prompt` nur, wenn Kontingent oder Abo da ist.
    - Gewählt: `get_prompt` holt die Vorlage. Sie gibt Aufbau und Verhalten vor. Schrift, Farben, Buttons, Texte und Fotos kommen vom Kunden
      (eigene Palette, eigene Schrift), die Vorlage wird also nie unverändert übernommen.
    - Fehlt der Connector: dem Inhaber sagen, dass er ihn unter claude.ai bei den Connectors verbinden kann, und ohne ihn weitermachen.
