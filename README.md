@@ -29,8 +29,8 @@ Man muss keinen Skill nennen. Bei jeder Arbeit an einer Website läuft dieser Ab
 | Schritt | Was passiert | Womit |
 |---|---|---|
 | 1 | Regeln und Notizen zur Seite lesen | `docs/website-regeln.md`, `PROJEKT.md` der Seite |
-| 2 | Zuerst MotionSites, dazu echte Websites, bis 8 Vorbilder da sind. Claude wählt selbst die besten aus und entwickelt drei Ideen für den eigenen Moment der Seite | MotionSites, Browser, `inspiration/` |
-| 3 | Richtung festlegen, 3 verschiedene Varianten bauen | `frontend-design`, `hallmark`, `prototype` |
+| 2 | Zuerst MotionSites, dazu echte Websites, bis 8 Vorbilder da sind. Claude wählt selbst die besten aus und entwickelt sechs Ideen für den eigenen Moment der Seite | MotionSites, Browser, `inspiration/` |
+| 3 | Richtung festlegen, 6 verschiedene Varianten bauen | `frontend-design`, `hallmark`, `prototype` |
 | 4 | Hover, Bewegung, kleine Details | `emil-design-eng` |
 | 5 | Kontrolle, Screenshots in allen Grössen | `web-design-guidelines`, `scripts/pruefen.mjs` |
 | 6 | Gegen Ende, von selbst: alles prüfen und jeden Fund beheben, bis Sicherheit Note A+ und nichts mehr offen ist | `scripts/pruefen.mjs`, bei Formular/Login/API zusätzlich `security-audit` |
@@ -97,7 +97,7 @@ Je früher du eine Vorlage schickst (Screenshot einer Seite, die dir gefällt), 
 ## An dich anpassen
 
 - **`CLAUDE.md`**: Sprache, Farben und Arbeitsweise sind die Hausregeln des ersten Benutzers (Deutsch Schweiz, kein reines Schwarz oder Weiss, eigene Palette pro Seite,
-  immer 3 Varianten). Ändere, was für dich nicht passt.
+  immer 6 Varianten). Ändere, was für dich nicht passt.
 - **`PROJEKT.md`**: Für jede Website legt Claude diese Datei im Repo der Website an. Dort stehen Zielgruppe, Schrift, Farben und der Stand.
 - **Skills**: höchstens 10, damit das Kontingent nicht leidet. Ein neuer kommt nur rein, wenn ein anderer rausfliegt.
 - **MotionSites** ist empfohlen: Damit beginnt jede neue Seite. Verbinde den Connector in deinem eigenen Claude-Konto (claude.ai, Einstellungen, Connectors),
