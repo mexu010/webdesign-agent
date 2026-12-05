@@ -29,7 +29,7 @@ Man muss keinen Skill nennen. Bei jeder Arbeit an einer Website läuft dieser Ab
 | Schritt | Was passiert | Womit |
 |---|---|---|
 | 1 | Regeln und Notizen zur Seite lesen | `docs/website-regeln.md`, `PROJEKT.md` der Seite |
-| 2 | Mindestens 8 echte Vorbilder sammeln und zeigen, du wählst | Browser, MotionSites (falls verbunden), `inspiration/` |
+| 2 | Zuerst MotionSites-Vorlagen als Karten zeigen, dazu echte Websites, bis 8 Vorbilder da sind. Dazu drei Ideen für den eigenen Moment der Seite. Du wählst | MotionSites, Browser, `inspiration/` |
 | 3 | Richtung festlegen, 3 verschiedene Varianten bauen | `frontend-design`, `hallmark`, `prototype` |
 | 4 | Hover, Bewegung, kleine Details | `emil-design-eng` |
 | 5 | Kontrolle, Screenshots in allen Grössen | `web-design-guidelines`, `scripts/pruefen.mjs` |
@@ -100,7 +100,9 @@ Je früher du eine Vorlage schickst (Screenshot einer Seite, die dir gefällt), 
   immer 3 Varianten). Ändere, was für dich nicht passt.
 - **`PROJEKT.md`**: Für jede Website legt Claude diese Datei im Repo der Website an. Dort stehen Zielgruppe, Schrift, Farben und der Stand.
 - **Skills**: höchstens 10, damit das Kontingent nicht leidet. Ein neuer kommt nur rein, wenn ein anderer rausfliegt.
-- **MotionSites** ist freiwillig. Ohne den Connector sucht Claude Vorbilder direkt auf echten Websites.
+- **MotionSites** ist empfohlen: Damit beginnt jede neue Seite. Verbinde den Connector in deinem eigenen Claude-Konto (claude.ai, Einstellungen, Connectors),
+  er hängt am Konto und kommt nicht mit dem Repo mit. Ohne Abo bei MotionSites gibt es nur 3 freie Vorlagen. Ohne Connector sucht Claude Vorbilder
+  nur auf echten Websites und sagt dir das am Anfang.
 
 ## Für Claude: so baust du den Agent in ein anderes Projekt ein (Weg C)
 

@@ -14,15 +14,23 @@ SEO und GEO sind bewusst weggelassen.
    ohne konkrete Vorlage zuerst Vorbilder sammeln und zeigen (Abschnitt 2), nicht raten.
 3. Section für Section bauen, nie alles in einem Wurf. Je Section 3 Varianten mit Screenshots, der Inhaber wählt.
 4. Jede Kundenseite bekommt eigene Schrift und eigene Buttons. Nichts von einer anderen Kundenseite übernehmen.
-5. Vor dem Zeigen prüfen (Abschnitt 9). Geht die Seite auf das Ende zu: von selbst den Abschluss machen, also alles prüfen und jeden Fund beheben (Abschnitt 10).
+5. Vor dem Zeigen prüfen (Abschnitt 10). Geht die Seite auf das Ende zu: von selbst den Abschluss machen, also alles prüfen und jeden Fund beheben (Abschnitt 11).
 
 ## 2. Inspiration holen (vor jeder Section, vor jedem Element)
 
 Der Fehler bisher: Varianten aus dem eigenen Kopf gebaut. Das gibt dreimal dieselbe Idee in anderer Farbe.
 Varianten kommen aus echten Vorbildern, nicht aus dem Kopf.
 
-1. **Erst suchen, dann bauen.** Mindestens 8 echte Vorbilder für genau dieses Element sammeln, aus mindestens drei Quellen:
-   - MotionSites (`search_prompts` mit einer Beschreibung, `find_designs`)
+1. **Erst suchen, dann bauen, und zwar zuerst bei MotionSites.** Ganz am Anfang einer Session einmal `my_account` aufrufen: Das zeigt,
+   ob der Connector da ist und was das Abo erlaubt (ohne Abo nur 3 freie Vorlagen).
+   - Neue Seite: `find_designs`, die 9 passendsten wählen, mit `show_designs` als Karten zeigen. Der Inhaber wählt, bevor irgendetwas gebaut wird.
+   - Einzelne Section oder ein Element: `search_prompts` mit einer Beschreibung, `list_sections`. Passt dem Inhaber eine Richtung: `get_related_prompts` für Ähnliches.
+   - Bewegter Hintergrund: `find_backgrounds`, 6 mit `show_backgrounds` zeigen.
+   - Gewählt: `get_prompt` holt die Vorlage. Sie gibt Aufbau und Verhalten vor. Schrift, Farben, Buttons, Texte und Fotos kommen vom Kunden
+     (eigene Palette, eigene Schrift), die Vorlage wird also nie unverändert übernommen.
+   - Fehlt der Connector: dem Inhaber sagen, dass er ihn unter claude.ai bei den Connectors verbinden kann, und ohne ihn weitermachen.
+
+   Danach auffüllen, bis mindestens 8 Vorbilder aus mindestens drei Quellen beisammen sind:
    - echte Websites: per Websuche finden, im Browser öffnen, das Element als Screenshot ausschneiden, auch im Hover-Zustand
    - Seiten aus der Branche des Kunden und aus ganz anderen Branchen (dort sind die frischen Ideen)
    - Sammlungen für Bewegung und Details, z. B. designbookmark.com/motion
@@ -35,7 +43,25 @@ Varianten kommen aus echten Vorbildern, nicht aus dem Kopf.
 6. **Was dem Inhaber gefällt, aufbewahren:** Screenshot nach `inspiration/` mit einem Satz, was daran gefällt.
    Sagt der Inhaber «billig» oder «langweilig»: nicht nochmal aus dem Kopf variieren, sondern neue Vorbilder suchen.
 
-## 3. Aufbau einer Landingpage
+## 3. Der eigene Moment (gegen «unkreativ»)
+
+Eine Seite, die nur sauber ist, sieht aus wie jede andere. Jede Seite bekommt darum genau einen Moment, an den man sich erinnert:
+ein Verhalten, kein Dekor. Der Rest der Seite bleibt ruhig.
+
+1. **Aus der Welt des Kunden ableiten.** Was tut er, womit arbeitet er, was sieht man bei ihm? Daraus wird das Verhalten:
+   - Sportfotograf: dunkle Bilderwand, die Maus ist der Scheinwerfer. Das Intro öffnet sich wie eine Kamerablende.
+   - Schreiner: zwei Teile schieben sich beim Scrollen fugenlos zusammen.
+   - IT-Betreuer: kleine Statuslampen, die wie echte Geräte ruhig atmen und beim Hover aufwachen.
+   Das sind Beispiele für die Höhe der Idee, keine Vorlagen zum Kopieren. Jede Seite braucht ihre eigene.
+2. **Drei Ideen vorschlagen, zusammen mit den Vorbildern.** Zu jeder ein Satz: woher sie kommt und welches Vorbild zeigt, dass die Technik funktioniert.
+   Der Inhaber wählt eine. Unaufgefordert, nicht erst auf «sei kreativer».
+3. **Fragen, die auf Ideen bringen:** Was passiert bei Maus, Tippen, Scrollen, Warten? Was reagiert auf Licht, Zeit, Ton der Branche?
+   Was würde der Kunde in echt in die Hand nehmen? Was macht die Konkurrenz nicht?
+4. **Als Prototyp zeigen, nicht beschreiben.** Verhalten sieht man nur in Bewegung: kurzes Video oder eine Bildfolge (Ruhe, Hover, Klick), auch auf dem Handy.
+5. **Grenzen:** Der Moment darf die Seite nicht langsamer machen (Abschnitt 10), muss ohne Bewegung funktionieren (`prefers-reduced-motion`)
+   und auf dem Handy einen Ersatz haben, weil es dort kein Hover gibt.
+
+## 4. Aufbau einer Landingpage
 
 Reihenfolge, die in den ersten Sekunden Vertrauen aufbaut:
 
@@ -53,7 +79,7 @@ Dazu gilt:
 - Stehen mehrere gleiche Dinge nebeneinander (Pakete, Preise), wird genau eines hervorgehoben.
 - Der Schluss bleibt hängen: Die Abschluss-Section und der Moment nach dem Absenden eines Formulars werden gestaltet, nicht Standard.
 
-## 4. Abstände und Schrift
+## 5. Abstände und Schrift
 
 - Eine Skala für alles: 4, 8, 16, 24, 32, 48 (auf dem 8er-Raster).
 - Mit Abstand gruppieren: innerhalb einer Gruppe eng (8), zwischen Gruppen normal (16), zwischen Sections weit (32 und mehr).
@@ -62,7 +88,7 @@ Dazu gilt:
 - Eine echte Schriftskala und ein einziger Kartenstil pro Seite. Zeilen kürzer als 80 Zeichen.
 - Der Haupt-Button ist das grösste klickbare Element im Blickfeld und liegt dort, wo Daumen oder Blick schon sind. Tippflächen mindestens 44 × 44 Pixel.
 
-## 5. Farben
+## 6. Farben
 
 Jede Seite bekommt ihre eigene Palette. Nie aus Gewohnheit wieder Rot, Anthrazit und gebrochenes Weiss,
 und nie die Palette einer anderen Kundenseite.
@@ -86,7 +112,7 @@ und nie die Palette einer anderen Kundenseite.
 
 Nicht nehmen, weil es jeder Generator nimmt: violette Verläufe, Creme mit Terrakotta, fast Schwarz mit Neongrün.
 
-## 6. Was nach KI aussieht (vermeiden)
+## 7. Was nach KI aussieht (vermeiden)
 
 - Dunkel-violette Verläufe, leuchtende Statistik-Karten, «Willkommen zurück»-Banner.
 - Lauter gleiche abgerundete Karten mit demselben grauen Schatten.
@@ -96,7 +122,7 @@ Nicht nehmen, weil es jeder Generator nimmt: violette Verläufe, Creme mit Terra
 
 Stattdessen: eine Sache pro Seite darf auffallen, der Rest bleibt ruhig.
 
-## 7. Verhalten und Bewegung
+## 8. Verhalten und Bewegung
 
 «Kreativ» heisst auch Verhalten, nicht nur Aussehen.
 
@@ -123,7 +149,7 @@ Stattdessen: eine Sache pro Seite darf auffallen, der Rest bleibt ruhig.
 
 Genaue Werte und Beispiele: Skill `emil-design-eng`.
 
-## 8. Dunkles Design
+## 9. Dunkles Design
 
 - Kein reines Schwarz: ein dunkler, leicht getönter Ton aus der Palette der Seite als Grund.
 - Höhe durch hellere Flächen zeigen, nicht durch Schatten.
@@ -132,7 +158,7 @@ Genaue Werte und Beispiele: Skill `emil-design-eng`.
 - Kontrast für Fliesstext mindestens 4.5:1.
 - Alles über Farb-Variablen, keine verstreuten Hex-Werte.
 
-## 9. Prüfen vor dem Zeigen
+## 10. Prüfen vor dem Zeigen
 
 - Screenshots der ganzen Seite in 1515×800, 1920×1080, 2560×1440, 1440×900, 1366×650, 1280×720 und iPhone 14.
 - Skill `web-design-guidelines` über die geänderten Dateien (Fokus, Formulare, Bilder, Barrierefreiheit).
@@ -154,7 +180,7 @@ Genaue Werte und Beispiele: Skill `emil-design-eng`.
 - Meldet die Messung ein Bild als grösstes Element, obwohl es längst geladen ist: zuerst die Ursache finden, dann ändern. Das Skript nennt,
   wann Bild und Schrift ankommen. Nicht auf Verdacht Animationen kürzen.
 
-## 10. Abschluss: Sicherheit und volles Programm
+## 11. Abschluss: Sicherheit und volles Programm
 
 Der Abschluss startet von selbst, sobald die Seite auf das Ende zugeht (wann genau, steht in `CLAUDE.md`, Abschnitt «Abschluss»).
 
@@ -170,7 +196,7 @@ Der Abschluss startet von selbst, sobald die Seite auf das Ende zugeht (wann gen
 - Formular, Login, Datenbank, API oder Zahlung: zusätzlich Skill `security-audit` als gezielte Review. Funde beheben, dann erst deployen.
 - Was gemessen wurde und was offen bleibt, in `PROJEKT.md` der Seite festhalten.
 
-## 11. Domain
+## 12. Domain
 
 - Die App auf eine Subdomain (`app.domain`), die Website auf die Hauptdomain.
 - E-Mail getrennt: eine Subdomain für System-Mails, eine für Newsletter. So schadet ein Spam-Problem nicht der Hauptdomain.
