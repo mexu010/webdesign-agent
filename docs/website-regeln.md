@@ -12,7 +12,7 @@ SEO und GEO sind bewusst weggelassen.
    Ältere Zielgruppe = ruhig und einfach, jüngere = mehr Bewegung.
 2. Konkurrenz ansehen, dann eigene Richtung festlegen (Schrift, Farben, Ton). KI ersetzt keinen Geschmack:
    ohne konkrete Vorlage zuerst Vorbilder sammeln und zeigen (Abschnitt 2), nicht raten.
-3. Section für Section bauen, nie alles in einem Wurf. Je Section 6 Varianten mit Screenshots, der Inhaber wählt.
+3. Section für Section bauen, nie alles in einem Wurf. Je Section 4 Varianten mit Screenshots, der Inhaber wählt.
 4. Jede Kundenseite bekommt eigene Schrift und eigene Buttons. Nichts von einer anderen Kundenseite übernehmen.
 5. Vor dem Zeigen prüfen (Abschnitt 10). Geht die Seite auf das Ende zu: von selbst den Abschluss machen, also alles prüfen und jeden Fund beheben (Abschnitt 11).
 
@@ -36,11 +36,11 @@ Varianten kommen aus echten Vorbildern, nicht aus dem Kopf.
    - Sammlungen für Bewegung und Details, z. B. designbookmark.com/motion
    - `inspiration/` (was dem Inhaber schon gefallen hat)
 2. **Bei jedem Vorbild notieren, was es besonders macht:** Form, Verhalten (Hover, Klick, Leuchten, Bewegung), Material. Nicht nur das Aussehen.
-3. **Selbst auswählen, dann bauen.** Claude wählt aus den Vorbildern die sechs stärksten und verschiedensten und baut daraus direkt die 6 Varianten.
-   Zeigen: zuerst ein Übersichtsbild mit allen 6, nummeriert 1 bis 6, danach jede einzeln in voller Grösse (Desktop und Handy).
+3. **Selbst auswählen, dann bauen.** Claude wählt aus den Vorbildern die vier stärksten und verschiedensten und baut daraus direkt die 4 Varianten.
+   Zeigen: zuerst ein Übersichtsbild mit allen 4, nummeriert 1 bis 4, danach jede einzeln in voller Grösse (Desktop und Handy).
    Der Inhaber muss keine Vorbilder durchsehen. Zu jeder Variante ein kleines Bild des Vorbilds und ein Satz, was davon übernommen wurde.
    Die ganze Sammlung als ein Bild bereithalten: Gefällt keine Variante, kann der Inhaber dort selbst eine Richtung zeigen.
-4. **Sechs Varianten heisst sechs verschiedene Ideen.** Jede Variante geht auf ein anderes Vorbild zurück und unterscheidet sich
+4. **Vier Varianten heisst vier verschiedene Ideen.** Jede Variante geht auf ein anderes Vorbild zurück und unterscheidet sich
    im Verhalten, nicht nur in Farbe oder Form. Zu jeder Variante dazuschreiben, von welchem Vorbild sie kommt.
 5. **Weiter denken als gefragt:** Ruhezustand, Hover, Klick, Handy. Was passiert, wenn man es berührt?
 6. **Was dem Inhaber gefällt, aufbewahren:** Screenshot nach `inspiration/` mit einem Satz, was daran gefällt.
@@ -56,7 +56,7 @@ ein Verhalten, kein Dekor. Der Rest der Seite bleibt ruhig.
    - Schreiner: zwei Teile schieben sich beim Scrollen fugenlos zusammen.
    - IT-Betreuer: kleine Statuslampen, die wie echte Geräte ruhig atmen und beim Hover aufwachen.
    Das sind Beispiele für die Höhe der Idee, keine Vorlagen zum Kopieren. Jede Seite braucht ihre eigene.
-2. **Sechs Ideen entwickeln und selbst einbauen:** je eine in eine der 6 Varianten. Zu jeder ein Satz, woher sie kommt und welches Vorbild zeigt,
+2. **Vier Ideen entwickeln und selbst einbauen:** je eine in eine der 4 Varianten. Zu jeder ein Satz, woher sie kommt und welches Vorbild zeigt,
    dass die Technik funktioniert. Der Inhaber entscheidet mit der Variante auch über die Idee. Unaufgefordert, nicht erst auf «sei kreativer».
 3. **Fragen, die auf Ideen bringen:** Was passiert bei Maus, Tippen, Scrollen, Warten? Was reagiert auf Licht, Zeit, Ton der Branche?
    Was würde der Kunde in echt in die Hand nehmen? Was macht die Konkurrenz nicht?

@@ -8,7 +8,7 @@ In diesem Repo steht nichts über einzelne Kunden: Stand und Eigenheiten einer S
 
 - Antworten kurz und einfach, Deutsch (Schweiz): ss statt ß, äöü verwenden. Ein Schritt nach dem anderen.
 - Bei allem Sichtbaren Screenshots schicken, und zwar von der ganzen Seite.
-- Varianten: immer 6, mit Screenshots. Der Inhaber wählt.
+- Varianten: immer 4, mit Screenshots. Der Inhaber wählt.
 - Sagt der Inhaber «merk dir das»: sofort in diese Datei oder in `docs/website-regeln.md` eintragen.
 - Nie nach Passwörtern, Schlüsseln oder Tokens im Chat fragen. Deploy läuft über `git push`.
 - Repos bleiben privat. Keine Modellnamen in Commits oder Code.
@@ -36,11 +36,11 @@ Der Inhaber muss Skills nicht nennen. Bei jeder Arbeit an einer Website:
    Fehlt die Datei: aus `docs/PROJEKT-vorlage.md` anlegen und die Lücken beim Inhaber erfragen.
 2. Inspiration holen, MotionSites zuerst: Hat der Inhaber keinen Screenshot geschickt, beginnt jede neue Seite und jede neue Section bei MotionSites
    (`find_designs`, `search_prompts`). Dazu echte Websites im Browser und `inspiration/`, bis mindestens 8 Vorbilder beisammen sind.
-   Claude wählt selbst die sechs besten Vorbilder und Ideen und baut daraus direkt die 6 Varianten. Der Inhaber entscheidet erst bei den Varianten.
+   Claude wählt selbst die vier besten Vorbilder und Ideen und baut daraus direkt die 4 Varianten. Der Inhaber entscheidet erst bei den Varianten.
    Varianten nie aus dem eigenen Kopf.
    Fehlen die MotionSites-Tools: nicht still weitermachen, sondern dem Inhaber in einem Satz sagen, dass der Connector fehlt und die Auswahl dadurch
    kleiner wird, dann mit echten Websites arbeiten. Genauer Ablauf in `docs/website-regeln.md`, Abschnitt 2.
-3. Neue Seite oder Section: Skill `frontend-design` für die Richtung, `hallmark` für neue Seiten, `prototype` für die 6 Varianten.
+3. Neue Seite oder Section: Skill `frontend-design` für die Richtung, `hallmark` für neue Seiten, `prototype` für die 4 Varianten.
    Logo, Wortmarke, Favicon oder App-Icon: Skill `logo-maker`.
 4. Hover, Bewegung, kleine Details: Skill `emil-design-eng`.
 5. Vor dem Zeigen: Skill `web-design-guidelines` über die geänderten Dateien, dann `node scripts/pruefen.mjs <url>` gegen die lokale Vorschau
