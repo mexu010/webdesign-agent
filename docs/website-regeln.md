@@ -31,10 +31,11 @@ Varianten kommen aus echten Vorbildern, nicht aus dem Kopf.
    - Fehlt der Connector: dem Inhaber sagen, dass er ihn unter claude.ai bei den Connectors verbinden kann, und ohne ihn weitermachen.
 
    Danach auffüllen, bis mindestens 8 Vorbilder aus mindestens drei Quellen beisammen sind:
-   - echte Websites: per Websuche finden, im Browser öffnen, das Element als Screenshot ausschneiden, auch im Hover-Zustand
+   - echte Websites: per Websuche finden, dann `node scripts/vorbilder.mjs <ordner> <url> [urls]`. Das Skript macht Screenshots auf Desktop
+     und Handy und ein nummeriertes Übersichtsbild. Ein eigenes Skript dafür schreiben ist unnötig, das wird oft blockiert.
    - Seiten aus der Branche des Kunden und aus ganz anderen Branchen (dort sind die frischen Ideen)
    - Sammlungen für Bewegung und Details, z. B. designbookmark.com/motion
-   - `inspiration/` (was dem Inhaber schon gefallen hat)
+   - `inspiration/` (was dem Inhaber schon gefallen hat): die `README.md` jedes Unterordners lesen und die Bilder ansehen, nicht nur auflisten
 2. **Bei jedem Vorbild notieren, was es besonders macht:** Form, Verhalten (Hover, Klick, Leuchten, Bewegung), Material. Nicht nur das Aussehen.
 3. **Selbst auswählen, dann bauen.** Claude wählt aus den Vorbildern die vier stärksten und verschiedensten und baut daraus direkt die 4 Varianten.
    Zeigen: zuerst ein Übersichtsbild mit allen 4, nummeriert 1 bis 4, danach jede einzeln in voller Grösse (Desktop und Handy).

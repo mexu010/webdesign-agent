@@ -21,6 +21,7 @@ Die Websites selbst liegen in eigenen Repos. Hier steht nichts über einzelne Ku
 | `scripts/ladezeit.mjs` | misst die Ladezeit auf einem langsamen Handy |
 | `scripts/farben.mjs` | prüft den Kontrast einer Farbpalette |
 | `scripts/startcheck.mjs` | meldet beim Start, ob Playwright und Browser fehlen |
+| `scripts/vorbilder.mjs` | Screenshots von Vorbild-Seiten (Desktop und Handy) und ein nummeriertes Übersichtsbild |
 | `vorlagen/` | fertige Sicherheits-Header für Cloudflare und Vercel |
 
 ## Was Claude damit automatisch macht

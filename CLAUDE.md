@@ -11,9 +11,10 @@ Die erste Antwort in einem neuen Chat beginnt so, egal was der Inhaber geschrieb
 1. **Werkzeuge prüfen, still.** `node scripts/startcheck.mjs` ausführen (meldet nur, was fehlt). Dann nachsehen, ob Tools von MotionSites,
    Canva und Figma verfügbar sind (Tool-Namen enthalten «MotionSites», «Canva», «Figma»; zurückgestellte Tools mit ToolSearch suchen).
    Ist alles da: nichts dazu sagen. Fehlt etwas: ganz oben ein kurzer Kasten «Bitte zuerst einrichten», pro Punkt eine Zeile, was es bringt und wie:
-   - MotionSites (wichtig, Vorlagen): auf claude.ai unter Einstellungen, Connectors verbinden. Ohne Abo nur 3 freie Vorlagen.
-   - Canva (realitätsnahe Fotos, solange echte fehlen): auf claude.ai unter Connectors verbinden.
-   - Figma (optional, Entwürfe in Figma): auf claude.ai unter Connectors verbinden.
+   - MotionSites (wichtig, Vorlagen): auf claude.ai unter Einstellungen, Connectors verbinden. Ist er verbunden, mit `my_account` das
+     Kontingent prüfen: Sind die freien Vorlagen aufgebraucht, das ebenfalls in den Kasten schreiben, mit dem Link aus der Antwort.
+   - Figma (realitätsnahe Fotos über `generate_image`, kostet Figma-Credits): auf claude.ai unter Connectors verbinden.
+   - Canva (Ersatz für Fotos, gibt erzeugte Bilder aber oft nur als kleine Vorschau heraus): auf claude.ai unter Connectors verbinden.
    - Playwright und Browser (Screenshots und Prüfungen): die Zeile aus `startcheck.mjs` wörtlich nennen.
    Connectors hängen am Claude-Konto und gelten erst in einem neuen Chat. Fehlt das Website-Repo in der Session, das auch sagen
    (`/add-dir C:\dev\<seite>` oder `--add-dir` beim Start).
@@ -44,7 +45,8 @@ Die erste Antwort in einem neuen Chat beginnt so, egal was der Inhaber geschrieb
 - Jede Seite braucht einen eigenen Moment: ein Verhalten, das aus der Welt des Kunden kommt und das man nicht von jeder Seite kennt.
   Nicht warten, bis der Inhaber «sei kreativer» sagt: Claude entwickelt solche Ideen selbst und baut sie in die Varianten ein (`docs/website-regeln.md`, Abschnitt 3).
 - Keine harten Kanten. In Sections realistische Fotos statt Platzhalter: echte Fotos des Kunden, wenn vorhanden. Sonst realitätsnahe Bilder
-  mit Canva erzeugen (`generate-image`), passend zur Branche und zur Palette. Solche Bilder in `PROJEKT.md` als «KI-Bild, durch echtes ersetzen»
+  erzeugen, passend zur Branche und zur Palette: zuerst mit Figma (`generate_image`, liefert volle Grösse), sonst mit Canva (`generate-image`,
+  oft nur als kleine Vorschau). Beides kostet Guthaben: vorher den Inhaber einmal fragen, wie viele Bilder es sein dürfen. Solche Bilder in `PROJEKT.md` als «KI-Bild, durch echtes ersetzen»
   führen und nie als Beweis einsetzen: keine erfundenen Mitarbeiter, Kunden, Referenzen oder Arbeiten des Kunden.
 - Jede Kundenseite bekommt eigene Schrift, eigene Farben und eigene Buttons. Nichts von einer anderen Kundenseite übernehmen.
 - Zielgruppe beachten: ältere Besucher = ruhig und einfach, jüngere = mehr Bewegung.
@@ -56,9 +58,11 @@ Der Inhaber muss Skills nicht nennen. Bei jeder Arbeit an einer Website:
 1. Zuerst `docs/website-regeln.md` lesen, dann `PROJEKT.md` im Repo der Seite (Zielgruppe, Design, Stand, Offenes).
    Fehlt die Datei: aus `docs/PROJEKT-vorlage.md` anlegen und die Lücken beim Inhaber erfragen.
 2. Inspiration holen, MotionSites zuerst: Hat der Inhaber keinen Screenshot geschickt, beginnt jede neue Seite und jede neue Section bei MotionSites
-   (`find_designs`, `search_prompts`). Dazu echte Websites im Browser und `inspiration/`, bis mindestens 8 Vorbilder beisammen sind.
+   (`find_designs`, `search_prompts`). Dazu echte Websites mit `node scripts/vorbilder.mjs <ordner> <urls>` (Screenshots und Übersichtsbild)
+   und `inspiration/` (jede `README.md` dort lesen und die Bilder ansehen), bis mindestens 8 Vorbilder beisammen sind.
    Claude wählt selbst die vier besten Vorbilder und Ideen und baut daraus direkt die 4 Varianten. Der Inhaber entscheidet erst bei den Varianten.
-   Varianten nie aus dem eigenen Kopf.
+   Varianten nie aus dem eigenen Kopf. Kommen keine 8 Vorbilder zusammen (Kontingent leer, Seiten blockiert), nicht trotzdem bauen:
+   dem Inhaber sagen, was fehlt und warum, und ihn um ein paar Links oder Screenshots bitten, die ihm gefallen.
    Fehlen die MotionSites-Tools: nicht still weitermachen, sondern dem Inhaber in einem Satz sagen, dass der Connector fehlt und die Auswahl dadurch
    kleiner wird, dann mit echten Websites arbeiten. Genauer Ablauf in `docs/website-regeln.md`, Abschnitt 2.
 3. Neue Seite oder Section: Skill `frontend-design` für die Richtung, `hallmark` für neue Seiten, `prototype` für die 4 Varianten.
