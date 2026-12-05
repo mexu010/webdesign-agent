@@ -29,7 +29,7 @@ Man muss keinen Skill nennen. Bei jeder Arbeit an einer Website läuft dieser Ab
 | Schritt | Was passiert | Womit |
 |---|---|---|
 | 1 | Regeln und Notizen zur Seite lesen | `docs/website-regeln.md`, `PROJEKT.md` der Seite |
-| 2 | Zuerst MotionSites-Vorlagen als Karten zeigen, dazu echte Websites, bis 8 Vorbilder da sind. Dazu drei Ideen für den eigenen Moment der Seite. Du wählst | MotionSites, Browser, `inspiration/` |
+| 2 | Zuerst MotionSites, dazu echte Websites, bis 8 Vorbilder da sind. Claude wählt selbst die besten aus und entwickelt drei Ideen für den eigenen Moment der Seite | MotionSites, Browser, `inspiration/` |
 | 3 | Richtung festlegen, 3 verschiedene Varianten bauen | `frontend-design`, `hallmark`, `prototype` |
 | 4 | Hover, Bewegung, kleine Details | `emil-design-eng` |
 | 5 | Kontrolle, Screenshots in allen Grössen | `web-design-guidelines`, `scripts/pruefen.mjs` |

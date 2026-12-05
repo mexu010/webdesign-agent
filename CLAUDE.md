@@ -15,15 +15,15 @@ In diesem Repo steht nichts über einzelne Kunden: Stand und Eigenheiten einer S
 
 ## Design
 
-- Sections nicht selbst neu erfinden (wirkt KI-haft). Nur nach konkreten Vorlagen bauen, die der Inhaber gibt
-  oder aus gezeigten Vorbildern auswählt (Screenshots, MotionSites-Vorlagen). Keine eigenen «Plakat»-Experimente
+- Sections nicht selbst neu erfinden (wirkt KI-haft). Nur nach konkreten Vorlagen bauen: solche, die der Inhaber gibt,
+  oder echte Vorbilder, die Claude selbst sammelt und auswählt (MotionSites, echte Websites). Keine eigenen «Plakat»-Experimente
   wie riesige Typo-Listen, Laufbänder oder Farbtafeln ohne Vorlage.
 - Farben: Jede Seite bekommt eine eigene Palette, die zum Kunden passt (Logo, Material, Fotos, Wirkung). Nicht aus Gewohnheit immer Rot, Anthrazit und Weiss.
   Gibt es keinen Sinn, von guten Paletten ausgehen. Drei Paletten zeigen, der Inhaber wählt. Ablauf in `docs/website-regeln.md`, Abschnitt «Farben».
 - Nie reines Schwarz (#000, #111) und nie reines Weiss: ein dunkler bzw. heller Ton, leicht in Richtung der Palette getönt.
 - «Sei kreativer» heisst nicht nur Design: auch an Verhalten und Funktionen denken (z. B. Leuchten, Reaktion auf die Maus), nicht bloss an andere Formen und Farben.
 - Jede Seite braucht einen eigenen Moment: ein Verhalten, das aus der Welt des Kunden kommt und das man nicht von jeder Seite kennt.
-  Nicht warten, bis der Inhaber «sei kreativer» sagt: schon mit den Vorbildern drei solche Ideen vorschlagen (`docs/website-regeln.md`, Abschnitt 3).
+  Nicht warten, bis der Inhaber «sei kreativer» sagt: Claude entwickelt solche Ideen selbst und baut sie in die Varianten ein (`docs/website-regeln.md`, Abschnitt 3).
 - Keine harten Kanten. In Sections realistische Fotos statt Platzhalter.
 - Jede Kundenseite bekommt eigene Schrift, eigene Farben und eigene Buttons. Nichts von einer anderen Kundenseite übernehmen.
 - Zielgruppe beachten: ältere Besucher = ruhig und einfach, jüngere = mehr Bewegung.
@@ -35,8 +35,9 @@ Der Inhaber muss Skills nicht nennen. Bei jeder Arbeit an einer Website:
 1. Zuerst `docs/website-regeln.md` lesen, dann `PROJEKT.md` im Repo der Seite (Zielgruppe, Design, Stand, Offenes).
    Fehlt die Datei: aus `docs/PROJEKT-vorlage.md` anlegen und die Lücken beim Inhaber erfragen.
 2. Inspiration holen, MotionSites zuerst: Hat der Inhaber keinen Screenshot geschickt, beginnt jede neue Seite und jede neue Section bei MotionSites
-   (`find_designs`, dann die 9 passendsten mit `show_designs` als Karten zeigen). Dazu echte Websites im Browser und `inspiration/`, bis mindestens
-   8 Vorbilder beisammen sind. Erst zeigen, dann bauen. Varianten nie aus dem eigenen Kopf.
+   (`find_designs`, `search_prompts`). Dazu echte Websites im Browser und `inspiration/`, bis mindestens 8 Vorbilder beisammen sind.
+   Claude wählt selbst die drei besten Vorbilder und Ideen und baut daraus direkt die 3 Varianten. Der Inhaber entscheidet erst bei den Varianten.
+   Varianten nie aus dem eigenen Kopf.
    Fehlen die MotionSites-Tools: nicht still weitermachen, sondern dem Inhaber in einem Satz sagen, dass der Connector fehlt und die Auswahl dadurch
    kleiner wird, dann mit echten Websites arbeiten. Genauer Ablauf in `docs/website-regeln.md`, Abschnitt 2.
 3. Neue Seite oder Section: Skill `frontend-design` für die Richtung, `hallmark` für neue Seiten, `prototype` für die 3 Varianten.

@@ -23,9 +23,9 @@ Varianten kommen aus echten Vorbildern, nicht aus dem Kopf.
 
 1. **Erst suchen, dann bauen, und zwar zuerst bei MotionSites.** Ganz am Anfang einer Session einmal `my_account` aufrufen: Das zeigt,
    ob der Connector da ist und was das Abo erlaubt (ohne Abo nur 3 freie Vorlagen).
-   - Neue Seite: `find_designs`, die 9 passendsten wählen, mit `show_designs` als Karten zeigen. Der Inhaber wählt, bevor irgendetwas gebaut wird.
+   - Neue Seite: `find_designs`, die passendsten selbst auswählen.
    - Einzelne Section oder ein Element: `search_prompts` mit einer Beschreibung, `list_sections`. Passt dem Inhaber eine Richtung: `get_related_prompts` für Ähnliches.
-   - Bewegter Hintergrund: `find_backgrounds`, 6 mit `show_backgrounds` zeigen.
+   - Bewegter Hintergrund: `find_backgrounds`, den passendsten selbst auswählen.
    - Gewählt: `get_prompt` holt die Vorlage. Sie gibt Aufbau und Verhalten vor. Schrift, Farben, Buttons, Texte und Fotos kommen vom Kunden
      (eigene Palette, eigene Schrift), die Vorlage wird also nie unverändert übernommen.
    - Fehlt der Connector: dem Inhaber sagen, dass er ihn unter claude.ai bei den Connectors verbinden kann, und ohne ihn weitermachen.
@@ -36,7 +36,9 @@ Varianten kommen aus echten Vorbildern, nicht aus dem Kopf.
    - Sammlungen für Bewegung und Details, z. B. designbookmark.com/motion
    - `inspiration/` (was dem Inhaber schon gefallen hat)
 2. **Bei jedem Vorbild notieren, was es besonders macht:** Form, Verhalten (Hover, Klick, Leuchten, Bewegung), Material. Nicht nur das Aussehen.
-3. **Dem Inhaber zuerst die Vorbilder zeigen** (ein Bild mit allen, nummeriert), bevor etwas gebaut wird. Er wählt 1 bis 3.
+3. **Selbst auswählen, dann bauen.** Claude wählt aus den Vorbildern die drei stärksten und verschiedensten und baut daraus direkt die 3 Varianten.
+   Der Inhaber muss keine Vorbilder durchsehen. Zu jeder Variante ein kleines Bild des Vorbilds und ein Satz, was davon übernommen wurde.
+   Die ganze Sammlung als ein Bild bereithalten: Gefällt keine Variante, kann der Inhaber dort selbst eine Richtung zeigen.
 4. **Drei Varianten heisst drei verschiedene Ideen.** Jede Variante geht auf ein anderes Vorbild zurück und unterscheidet sich
    im Verhalten, nicht nur in Farbe oder Form. Zu jeder Variante dazuschreiben, von welchem Vorbild sie kommt.
 5. **Weiter denken als gefragt:** Ruhezustand, Hover, Klick, Handy. Was passiert, wenn man es berührt?
@@ -53,8 +55,8 @@ ein Verhalten, kein Dekor. Der Rest der Seite bleibt ruhig.
    - Schreiner: zwei Teile schieben sich beim Scrollen fugenlos zusammen.
    - IT-Betreuer: kleine Statuslampen, die wie echte Geräte ruhig atmen und beim Hover aufwachen.
    Das sind Beispiele für die Höhe der Idee, keine Vorlagen zum Kopieren. Jede Seite braucht ihre eigene.
-2. **Drei Ideen vorschlagen, zusammen mit den Vorbildern.** Zu jeder ein Satz: woher sie kommt und welches Vorbild zeigt, dass die Technik funktioniert.
-   Der Inhaber wählt eine. Unaufgefordert, nicht erst auf «sei kreativer».
+2. **Drei Ideen entwickeln und selbst einbauen:** je eine in eine der 3 Varianten. Zu jeder ein Satz, woher sie kommt und welches Vorbild zeigt,
+   dass die Technik funktioniert. Der Inhaber entscheidet mit der Variante auch über die Idee. Unaufgefordert, nicht erst auf «sei kreativer».
 3. **Fragen, die auf Ideen bringen:** Was passiert bei Maus, Tippen, Scrollen, Warten? Was reagiert auf Licht, Zeit, Ton der Branche?
    Was würde der Kunde in echt in die Hand nehmen? Was macht die Konkurrenz nicht?
 4. **Als Prototyp zeigen, nicht beschreiben.** Verhalten sieht man nur in Bewegung: kurzes Video oder eine Bildfolge (Ruhe, Hover, Klick), auch auf dem Handy.
