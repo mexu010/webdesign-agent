@@ -4,6 +4,25 @@ Dieses Repo ist die Werkbank für alle Websites des Inhabers: Regeln, Skills, Vo
 Die Websites selbst liegen in eigenen Repos. Vor der Arbeit das Repo der Seite zur Session hinzufügen.
 In diesem Repo steht nichts über einzelne Kunden: Stand und Eigenheiten einer Seite gehören in deren eigenes Repo (`PROJEKT.md`).
 
+## Start jeder neuen Session
+
+Die erste Antwort in einem neuen Chat beginnt so, egal was der Inhaber geschrieben hat:
+
+1. **Werkzeuge prüfen, still.** `node scripts/startcheck.mjs` ausführen (meldet nur, was fehlt). Dann nachsehen, ob Tools von MotionSites,
+   Canva und Figma verfügbar sind (Tool-Namen enthalten «MotionSites», «Canva», «Figma»; zurückgestellte Tools mit ToolSearch suchen).
+   Ist alles da: nichts dazu sagen. Fehlt etwas: ganz oben ein kurzer Kasten «Bitte zuerst einrichten», pro Punkt eine Zeile, was es bringt und wie:
+   - MotionSites (wichtig, Vorlagen): auf claude.ai unter Einstellungen, Connectors verbinden. Ohne Abo nur 3 freie Vorlagen.
+   - Canva (realitätsnahe Fotos, solange echte fehlen): auf claude.ai unter Connectors verbinden.
+   - Figma (optional, Entwürfe in Figma): auf claude.ai unter Connectors verbinden.
+   - Playwright und Browser (Screenshots und Prüfungen): die Zeile aus `startcheck.mjs` wörtlich nennen.
+   Connectors hängen am Claude-Konto und gelten erst in einem neuen Chat. Fehlt das Website-Repo in der Session, das auch sagen
+   (`/add-dir C:\dev\<seite>` oder `--add-dir` beim Start).
+2. **In drei bis vier Sätzen erklären, wie der Agent arbeitet:** Claude liest die Regeln und `PROJEKT.md`, holt Vorbilder (zuerst MotionSites),
+   baut pro Section 4 verschiedene Varianten mit je einer eigenen Idee, prüft selbst und zeigt Screenshots, der Inhaber wählt.
+   Gegen Ende prüft und behebt Claude alles von selbst und meldet nur, was den Inhaber braucht.
+   Sagt der Inhaber «ohne Einleitung» oder «merk dir: keine Einleitung», diesen Punkt weglassen und das hier eintragen.
+3. Dann erst auf die Nachricht des Inhabers eingehen.
+
 ## Zusammenarbeit
 
 - Antworten kurz und einfach, Deutsch (Schweiz): ss statt ß, äöü verwenden. Ein Schritt nach dem anderen.
@@ -24,7 +43,9 @@ In diesem Repo steht nichts über einzelne Kunden: Stand und Eigenheiten einer S
 - «Sei kreativer» heisst nicht nur Design: auch an Verhalten und Funktionen denken (z. B. Leuchten, Reaktion auf die Maus), nicht bloss an andere Formen und Farben.
 - Jede Seite braucht einen eigenen Moment: ein Verhalten, das aus der Welt des Kunden kommt und das man nicht von jeder Seite kennt.
   Nicht warten, bis der Inhaber «sei kreativer» sagt: Claude entwickelt solche Ideen selbst und baut sie in die Varianten ein (`docs/website-regeln.md`, Abschnitt 3).
-- Keine harten Kanten. In Sections realistische Fotos statt Platzhalter.
+- Keine harten Kanten. In Sections realistische Fotos statt Platzhalter: echte Fotos des Kunden, wenn vorhanden. Sonst realitätsnahe Bilder
+  mit Canva erzeugen (`generate-image`), passend zur Branche und zur Palette. Solche Bilder in `PROJEKT.md` als «KI-Bild, durch echtes ersetzen»
+  führen und nie als Beweis einsetzen: keine erfundenen Mitarbeiter, Kunden, Referenzen oder Arbeiten des Kunden.
 - Jede Kundenseite bekommt eigene Schrift, eigene Farben und eigene Buttons. Nichts von einer anderen Kundenseite übernehmen.
 - Zielgruppe beachten: ältere Besucher = ruhig und einfach, jüngere = mehr Bewegung.
 

@@ -20,6 +20,7 @@ Die Websites selbst liegen in eigenen Repos. Hier steht nichts über einzelne Ku
 | `scripts/vorschau.mjs` | lokale Vorschau mit Headern und 404-Seite wie beim Hosting |
 | `scripts/ladezeit.mjs` | misst die Ladezeit auf einem langsamen Handy |
 | `scripts/farben.mjs` | prüft den Kontrast einer Farbpalette |
+| `scripts/startcheck.mjs` | meldet beim Start, ob Playwright und Browser fehlen |
 | `vorlagen/` | fertige Sicherheits-Header für Cloudflare und Vercel |
 
 ## Was Claude damit automatisch macht
